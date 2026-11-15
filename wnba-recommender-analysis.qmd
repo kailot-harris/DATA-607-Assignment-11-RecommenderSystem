@@ -1,0 +1,299 @@
+---
+title: "Analyzing a Commercial Recommender: The WNBA App"
+subtitle: "Discussion 11 — Scenario Design & Reverse Engineering"
+author: "Kailot C. Harris"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    theme: cosmo
+    code-fold: true
+editor: visual
+bibliography: references.bib
+---
+
+## Introduction
+
+This assignment analyzes a commercial recommender system through the Scenario Design framework: the WNBA App [@wnba-app], a central hub for following teams and players, reading box scores, and, most critically, deciding which game to watch next.
+
+Women’s sports constitute a rapidly growing market. The 2025 WNBA season was the most-watched in league history on ESPN platforms, with regular-season telecasts averaging 1.3 million viewers, a six percent year-over-year increase and the network’s highest regular-season average on record [@espn-viewership-2025]. Attendance followed the same trajectory, surpassing three million total regular-season attendees and setting a league average record of 10,954 per game [@fos-attendance-2025].
+
+Growth has not, however, resolved the structural fragmentation of the market. Broadcast rights are distributed across ESPN, Amazon Prime, Paramount+, Ion, CBS, and League Pass, requiring viewers to navigate multiple media properties to follow even a single team. The effect of this fragmentation is visible in the viewership figures themselves: measured across ESPN networks, Ion, and CBS collectively, the 2025 season averaged 969,000 viewers, a three percent increase [@fos-viewership-2025]. The divergence between the ESPN-only and all-network averages reflects an audience divided among carriers rather than consolidated within any one of them. For the WNBA, this produces a core product problem of discovery: how a fan determines, and subsequently accesses, the next game to watch. A discovery problem under conditions of fragmentation is definitionally a recommendation problem, which positions the WNBA App as a recommender system before it is a streaming service.
+
+This problem is further complicated by a heterogeneous user base comprising omnivorous fans, who follow storylines across the league; team-loyal fans, who rarely stray from a single franchise; and new fans, who have yet to form an allegiance. Given the recent surge in viewership and attendance, this third group represents a disproportionately large share of the user population, and it defines the system’s central technical constraint: the application must generate recommendations for users about whom it holds no prior information. These three segments constitute three distinct frontiers for the recommender.
+
+The application was rebuilt by Deloitte, who subsequently published a retrospective case study documenting the engagement [@deloitte-wnba]. That document affords an unusually direct view of the organization’s stated objectives, a vantage rarely available when reverse engineering a commercial system.
+
+### Why this system is interesting
+
+- Extreme cold-start user conditions present a tractable, but considerable data problem
+
+  - Rapid fan base growth translates into numerous new users with empty preference profiles
+
+  - Cold start is a typical use case, rather than an edge case in this scenario
+
+- Live, time-constrained content delivery inhibits the accumulation of user-item interaction history
+
+  - Recommendations have a short half-life: their importance decays as the time-to-tipoff decreases for each game
+
+- Small catalog of possible recommendations portend collaborative filtering implications
+
+  - 15 teams with 11-12 active players each and 44 regular season games played per team (plus a variable number of playoff games) translates into 330 total regular season games
+
+  - This brings into question whether item-to-item collaborative filtering is effective in this domain
+
+- While CF has clear, demonstrated value in large catalogs with persistent items, the unique combination of a small and transient game catalog makes the WNBA app problem particularly interesting to study
+
+------------------------------------------------------------------------
+
+## Scenario Design Analysis
+
+Scenario design asks three questions. Because the WNBA App serves both the league and its fans (whose interests overlap but do not coincide), the analysis is performed twice, as the assignment invites.
+
+### Scenario Design 1: The Organization (WNBA / WNBA Digital Products)
+
+#### Who are the target users?
+
+- Internal stakeholders
+
+- Commercial partners
+
+#### What are their key goals?
+
+According the the Deloitte case study [@deloitte-wnba], the goals were:
+
+- Strengthen fan relationships
+
+- Increase fan retention
+
+- Expand League Pass subscriptions
+
+- Unlock data-derived insights
+
+- Keep fans within WNBA ecosystem
+
+- Create scalable sponsorship and monetization opportunities.
+
+#### How can you help them accomplish those goals?
+
+- Fan retention
+
+  - Time push notifications responsively, with exponential backoff following ignored notifications, so that notification volume adapts to demonstrated engagement rather than a fixed schedule.
+
+- League Pass subscriptions
+
+  - Target upsell prompts at free-tier users whose behavior indicates high propensity for video consumption, rather than prompting the full free-tier population uniformly.
+
+- Data-derived insights
+
+  - Establish WNBA ID as the single identifier underlying all personalization, consolidating behavioral signal that would otherwise be dispersed across third-party platforms.
+
+- Ecosystem retention
+
+  - Reduce time-to-answer for the fan’s primary query (what to watch and where) so that the app, rather than a search engine or an aggregator, becomes the default entry point.
+
+- Sponsorship and revenue-generation
+
+  - Personalization creates a segmented audience, and the segmented inventory can command a higher rate than simple, undifferentiated placement.
+
+### Scenario Design 2: The Customer (WNBA Fans)
+
+#### Who are the target users?
+
+Three main personas define the target users, according the the Deloitte report [@deloitte-wnba]:
+
+- The rookie follower: came to the app to follow one player, no established team loyalty
+
+- The team loyalist: single-team fan, high frequency user, wants depth of experience
+
+- The league omnivore: follows storylines, stats, and the league in its entirety
+
+Each distinct persona implies a unique recommendatoin objective.
+
+#### What are their key goals?
+
+- "Where can I watch a game? When can I watch it?"
+
+- "What did I miss?"
+
+- "Tell me more about player/team X"
+
+- "Don't spoil the score before I watch it"
+
+- "I'm new to the WNBA, where do I start?"
+
+#### How can you help them accomplish those goals?
+
+- Watchability
+
+  - Rank each night's game slate by predicted interest, filtered by the content the user can access, and displaying the tipoff time in local time zone alongside broadcast carrier.
+
+    - Recommendation: an accessible, viewable, and personalized broadcast
+
+- Catching up
+
+  - Weight highlight and recap content toward followed teams and players, prioritizing recent action over older content
+
+    - Recommendation: a tailored synopsis of the past 24 - 48 hours of league play
+
+- Depth of subject matter
+
+  - Maintain accumulating profiles for followed players and teams, surfacing statistics, news, and videos directly to the user
+
+    - Recommendation: pruned, personalized content drawn from a persistent interest and preference profile
+
+- Avoiding spoilers
+
+  - Infer user condition (a followed team played a game, the user has not yet viewed it) and respond by deferring score-revealing cards by default, with an available user override
+
+    - Anti-Recommendation: live scores and official results temporarily withheld
+
+- New fan orientation
+
+  - Capture a single onboarding signal (a player or a team) and expand it through league structure: the player’s franchise, its division rivals, and the next nationally televised games involving them.
+
+    - Relies on pre-existing domain knowledge rather than specified user preferences, which are largely empty for new fans
+
+    - Recommendation: a derived first-viewing slate, constructed from established domain structure in lieu of user's behavioral history
+
+### Where the two scenarios conflict
+
+League interests and fan interests collide: time-in-app, League Pass conversion, and revenue metrics are pitted against fans trying to find a live game, catch up on scores, or follow a story. The tension lies between engagement optimization and task-completion.
+
+------------------------------------------------------------------------
+
+## Reverse Engineering the System
+
+### Observable evidence from the interface
+
+Direct inspection of the WNBA App (observed November 12, 2026) surfaces several structural facts about how personalization is implemented.
+
+Personalization is gated behind authentication. A WNBA ID sign-in wall precedes any preference capture, and the account is positioned as a cross-surface identity linking WNBA.com and the mobile app. Existing NBA Team Account or NBA ID credentials activate a WNBA ID directly, indicating that the app sits within shared identity infrastructure rather than maintaining a standalone user store. An unauthenticated user receives no personalization.
+
+Preference capture is explicit and declarative. The Account & Settings screen exposes two inputs: My Teams, which promises personalized content and recommendations and permits starring a single favorite team to pin its content to the top of the feed; and My Players, which permits following individual players, constrained to those on an active roster. The starring mechanic is the most revealing element here: it is a user-specified ranking weight rather than an inferred one.
+
+Spoiler suppression exists but is blunt. A Hide Scores toggle appears under Preferences as a global, manually operated binary. The capability is present; the inference is not.
+
+The default feed is editorial rather than personalized. The home screen presents a curated story rail, a promotional hero card for the Draft Lottery, and a Top Stories carousel with NEW badging, ordered by recency and editorial selection, rather than a user-specific signal. A League Pass banner occupies prominent placement in settings, suggesting monetization units are positioned by business rule rather than predicted user-intent.
+
+Offseason substitution is active. Outside the competitive regular season and playoffs, draft-cycle programming replaces game-centric modules, indicating that the system’s answer to an empty schedule is editorial.
+
+```{r}
+#| label: fig-app
+#| echo: false
+#| layout-ncol: 3
+#| fig-cap: "WNBA App Interface, observed November 12, 2026"
+#| fig-subcap:
+#|   - "WNBA ID sign-in"
+#|   - "Account & Settings"
+#|   - "Home feed"
+#| out-width: "100%"
+
+knitr::include_graphics(c(
+  "images/create_id.jpg",
+  "images/account_settings.jpg",
+  "images/landing_tab.jpg"
+))
+```
+
+### What the public record tells us
+
+- Deloitte reports re-architecting the app ecosystem for scalability and building a modular, data-driven infrastructure to support advanced personalization, with a release cadence informed by analytics and social listening \[\@deloitte-wnba\].
+
+- The league frames the WNBA ID as the means by which users select a favorite team, follow unlimited players, and receive personalized content and updates \[\@svg-wnba-id\].
+
+- Deloitte’s document is client-facing marketing material, and its engagement metrics derive from league-internal research rather than independent measurement.
+
+- The WNBA has published no engineering blog comparable to the New York Times Open series and no paper comparable to Linden et al.
+
+- “Advanced personalization” appears to describe infrastructural readiness rather than a deployed learned model, given the declarative, user-controlled mechanisms actually visible in the app
+
+### My inferred architecture
+
+1.  Explicit preference filtering
+    1.  Followed teams and players operate as a filter over a content pool. The evidence is direct: the feature is described in copy as driving personalized content and recommendations, and the starred-team mechanic exposes the ranking weight to the user as a manual control.
+2.  Editorial curation with recency decay
+    1.  The story rail, Top Stories carousel, and NEW badging indicate human selection combined with time-based ordering. This is the main mechanism for any unauthenticated session and for any authenticated user who has not yet declared preferences. This is the system’s answer to cold starts.
+    2.  The approach parallels the hybrid editorial-algorithmic posture Spangher describes at the New York Times [@spangher2015], where editorial judgment retains weight that pure behavioral optimization would not assign it.
+3.  Implicit behavioral signal
+    1.  No observable element confirms that consumption behavior feeds back into ranking. The interface presents no “because you watched” module, no “related to” rail, and no explanation referencing prior activity.
+
+### Comparison to the assigned papers
+
+```{r}
+#| label: tbl-comparison
+#| echo: false
+#| tbl-cap: "Comparison of recommender system characteristics across three domains"
+
+comparison <- data.frame(
+  Dimension = c("Catalog size",
+                "Core problem",
+                "Primary signal",
+                "Content lifespan",
+                "Editorial role",
+                "Cold-start strategy"),
+  `Amazon (Linden et al. 2003)` = c("Millions",
+                                    "Scale",
+                                    "Purchase co-occurrence",
+                                    "Years",
+                                    "None",
+                                    "Single-item neighbors"),
+  `NYT (Spangher 2015)` = c("~Thousands/day",
+                            "Freshness + editorial voice",
+                            "Read history, CF + topic model",
+                            "Days",
+                            "Central",
+                            "Topic priors"),
+  `WNBA App (inferred)` = c("Hundreds",
+                            "Fragmentation + cold start",
+                            "Explicit follows",
+                            "Hours",
+                            "Central",
+                            "Editorial default"),
+  check.names = FALSE
+)
+
+knitr::kable(comparison)
+
+```
+
+------------------------------------------------------------------------
+
+## Recommendations for Improvement
+
+### 1. Treat cold start as the primary design case, not an edge case
+
+### 2. Recommend *broadcasts*, not just content
+
+### 3. Time-aware ranking
+
+### 4. Spoiler-aware personalization
+
+### 5. Explainability
+
+### 6. Cross-sport and offseason bridging
+
+### Evaluation plan
+
+------------------------------------------------------------------------
+
+## Limitations
+
+------------------------------------------------------------------------
+
+## Conclusion
+
+------------------------------------------------------------------------
+
+## References
+
+::: {#refs}
+- Linden, G., Smith, B., & York, J. (2003). *Amazon.com Recommendations: Item-to-Item Collaborative Filtering.* IEEE Internet Computing, 7(1), 76–80.
+- Spangher, A. (2015). *Building the Next New York Times Recommendation Engine.* The New York Times Open Blog.
+- Deloitte Digital. *The WNBA App changes the game for fans.* <https://www.deloittedigital.com/us/en/work/wnba.html>
+- Sports Video Group (2026). *WNBA Launches Enhanced App With New WNBA ID Account System.* <https://www.sportsvideo.org/2026/04/18/wnba-launches-enhanced-app-with-new-wnba-id-account-system/>
+- Roku (2026). *Women's Sports Zone.* <https://www.roku.com/blog/womens-sports-zone>
+- WNBA App, iOS. Accessed <!-- DATE -->.
+:::
