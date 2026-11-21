@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Kailot C. Harris">
-<meta name="dcterms.date" content="2026-11-14">
+<meta name="dcterms.date" content="2026-11-21">
 
 <title>Analyzing a Commercial Recommender: The WNBA App</title>
 <style>
@@ -291,7 +291,7 @@ div.csl-indent {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 14, 2026</p>
+      <p class="date">November 21, 2026</p>
     </div>
   </div>
   
@@ -624,15 +624,37 @@ Table&nbsp;1: Comparison of recommender system characteristics across three doma
 <h2 class="anchored" data-anchor-id="recommendations-for-improvement">Recommendations for Improvement</h2>
 <section id="treat-cold-start-as-the-primary-design-case-not-an-edge-case" class="level3">
 <h3 class="anchored" data-anchor-id="treat-cold-start-as-the-primary-design-case-not-an-edge-case">1. Treat cold start as the primary design case, not an edge case</h3>
+<ul>
+<li><p>The app’s current answer to an unknown user is an editorially curated default feed.</p></li>
+<li><p>A structural approach would elicit a single signal during onboarding (one player or one team) and expand it through league structure rather than behavioral history.</p></li>
+<li><p>This substitutes domain knowledge for interaction data the system does not yet have.</p></li>
+</ul>
 </section>
 <section id="recommend-broadcasts-not-just-content" class="level3">
 <h3 class="anchored" data-anchor-id="recommend-broadcasts-not-just-content">2. Recommend <em>broadcasts</em>, not just content</h3>
+<ul>
+<li><p>The fan’s operative question is where and when to watch, but the recommendation unit appears to be content rather than a viewable broadcast</p></li>
+<li><p>Ranking tonight’s slate by predicted interest, filtered by accessible carriers and displayed with local tipoff time, would address the discovery problem identified at the outset</p></li>
+<li><p>Roku’s Women’s Sports Zone demonstrates demand for this capability as a third-party aggregator <span class="citation" data-cites="roku-wsz">(<a href="#ref-roku-wsz" role="doc-biblioref">Roku 2026</a>)</span>, which is precisely the position the league says it wants to occupy itself <span class="citation" data-cites="deloitte-wnba">(<a href="#ref-deloitte-wnba" role="doc-biblioref">Deloitte Digital 2026</a>)</span></p></li>
+</ul>
 </section>
 <section id="time-aware-ranking" class="level3">
 <h3 class="anchored" data-anchor-id="time-aware-ranking">3. Time-aware ranking</h3>
+<ul>
+<li><p>While content recommenders generally treat relevance as stable, live sports deal with relevance growth and decay as temporal phenomena</p></li>
+<li><p>Ranking should be an explicit function of game state:</p>
+<ul>
+<li><p>pre-game - surface the slate and carrier;</p></li>
+<li><p>in-game - surface live scoring for followed teams;</p></li>
+<li><p>post-game - decay toward recaps within 24 to 48 hours</p></li>
+</ul></li>
+</ul>
 </section>
 <section id="spoiler-aware-personalization" class="level3">
 <h3 class="anchored" data-anchor-id="spoiler-aware-personalization">4. Spoiler-aware personalization</h3>
+<ul>
+<li>The app implements Hide Scores as a global manual toggle, forcing a choice between all scores and none</li>
+</ul>
 </section>
 <section id="explainability" class="level3">
 <h3 class="anchored" data-anchor-id="explainability">5. Explainability</h3>
@@ -670,6 +692,9 @@ Front Office Sports. 2025b. <em><span>WNBA</span> Ratings Rise 3% in 2025 Despit
 </div>
 <div id="ref-linden2003" class="csl-entry" role="listitem">
 Linden, Greg, Brent Smith, and Jeremy York. 2003. <span>“Amazon.com Recommendations: Item-to-Item Collaborative Filtering.”</span> <em>IEEE Internet Computing</em> 7 (1): 76–80. <a href="https://doi.org/10.1109/MIC.2003.1167344">https://doi.org/10.1109/MIC.2003.1167344</a>.
+</div>
+<div id="ref-roku-wsz" class="csl-entry" role="listitem">
+Roku. 2026. <em>Streaming Women’s Sports Just Got Easier with the Launch of Women’s Sports Zone</em>. Roku Blog. <a href="https://www.roku.com/blog/womens-sports-zone">https://www.roku.com/blog/womens-sports-zone</a>.
 </div>
 <div id="ref-spangher2015" class="csl-entry" role="listitem">
 Spangher, Alexander. 2015. <em>Building the Next New York Times Recommendation Engine</em>. The New York Times Open Blog. <a href="https://open.nytimes.com/building-the-next-new-york-times-recommendation-engine-c5e9d9ba2f6e">https://open.nytimes.com/building-the-next-new-york-times-recommendation-engine-c5e9d9ba2f6e</a>.
