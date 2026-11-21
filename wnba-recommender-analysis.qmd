@@ -48,7 +48,7 @@ The application was rebuilt by Deloitte, who subsequently published a retrospect
 
   - This brings into question whether item-to-item collaborative filtering is effective in this domain
 
-- While CF has clear, demonstrated value in large catalogs with persistent items, the unique combination of a small and transient game catalog makes the WNBA app problem particularly interesting to study
+- While collaborative filtering has clear, demonstrated value in large catalogs with persistent items, the unique combination of a small and transient game catalog makes the WNBA app problem particularly interesting to study
 
 ------------------------------------------------------------------------
 
@@ -212,7 +212,7 @@ knitr::include_graphics(c(
 
 - Deloitte’s document is client-facing marketing material, and its engagement metrics derive from league-internal research rather than independent measurement.
 
-- The WNBA has published no engineering blog comparable to the New York Times Open series [@linden2003].
+- The WNBA has published no engineering blog comparable to the New York Times Open series, and no peer-reviewed account comparable to Linden et al. [@linden2003].
 
 - “Advanced personalization” appears to describe infrastructural readiness rather than a deployed learned model, given the declarative, user-controlled mechanisms actually visible in the app
 
@@ -319,7 +319,7 @@ knitr::kable(comparison)
 
 - No observed module explains why it appears, leaving a personalization layer that is invisible to the user it serves.
 
-- Adding an explainer for "why you are seeing this" builds user trust
+- Adding an explainer for "why you are seeing this" builds user trust.
 
 ### 6. Cross-sport and offseason bridging
 
@@ -335,7 +335,7 @@ knitr::kable(comparison)
 
 This analysis is constrained in several respects, and its conclusions should be read accordingly.
 
-1.  The architectural claims are inference, not disclosure. The WNBA has published no engineering account of the app’s recommendation logic
+1.  The architectural claims are inference, not disclosure. The WNBA has published no engineering account of the app’s recommendation logic.
 2.  Personalization may be server-side and therefore invisible. Black-box inspection cannot distinguish between a system that does not use implicit behavioral signal and one that uses it without surfacing any explanation.
 3.  Observation was limited in scope and timing. Findings derive from a single user account over a short period, with no comparison across accounts and no visibility into A/B variants. 
 4.  Observation occurred outside the competitive season. Game-centric surfaces, including the Games and Watch tabs, could not be evaluated in their in-season state, so conclusions about broadcast ranking and game-state awareness rest on the offseason configuration of the app.

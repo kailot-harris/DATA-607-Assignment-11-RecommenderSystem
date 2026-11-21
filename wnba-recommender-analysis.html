@@ -326,7 +326,7 @@ div.csl-indent {
 <li><p>15 teams with 11-12 active players each and 44 regular season games played per team (plus a variable number of playoff games) translates into 330 total regular season games</p></li>
 <li><p>This brings into question whether item-to-item collaborative filtering is effective in this domain</p></li>
 </ul></li>
-<li><p>While CF has clear, demonstrated value in large catalogs with persistent items, the unique combination of a small and transient game catalog makes the WNBA app problem particularly interesting to study</p></li>
+<li><p>While collaborative filtering has clear, demonstrated value in large catalogs with persistent items, the unique combination of a small and transient game catalog makes the WNBA app problem particularly interesting to study</p></li>
 </ul>
 <hr>
 </section>
@@ -518,7 +518,7 @@ Figure&nbsp;1: WNBA App Interface, observed November 12, 2026
 <li><p>Deloitte reports re-architecting the app ecosystem for scalability and building a modular, data-driven infrastructure to support advanced personalization, with a release cadence informed by analytics and social listening <span class="citation" data-cites="deloitte-wnba">(<a href="#ref-deloitte-wnba" role="doc-biblioref">Deloitte Digital 2026</a>)</span>.</p></li>
 <li><p>The league frames the WNBA ID as the means by which users select a favorite team, follow unlimited players, and receive personalized content and updates <span class="citation" data-cites="svg-wnba-id">(<a href="#ref-svg-wnba-id" role="doc-biblioref">Sports Video Group 2026</a>)</span>.</p></li>
 <li><p>Deloitte’s document is client-facing marketing material, and its engagement metrics derive from league-internal research rather than independent measurement.</p></li>
-<li><p>The WNBA has published no engineering blog comparable to the New York Times Open series <span class="citation" data-cites="linden2003">(<a href="#ref-linden2003" role="doc-biblioref">Linden et al. 2003</a>)</span>.</p></li>
+<li><p>The WNBA has published no engineering blog comparable to the New York Times Open series, and no peer-reviewed account comparable to Linden et al. <span class="citation" data-cites="linden2003">(<a href="#ref-linden2003" role="doc-biblioref">Linden et al. 2003</a>)</span>.</p></li>
 <li><p>“Advanced personalization” appears to describe infrastructural readiness rather than a deployed learned model, given the declarative, user-controlled mechanisms actually visible in the app</p></li>
 </ul>
 </section>
@@ -666,7 +666,7 @@ Table&nbsp;1: Comparison of recommender system characteristics across three doma
 <h3 class="anchored" data-anchor-id="explainability">5. Explainability</h3>
 <ul>
 <li><p>No observed module explains why it appears, leaving a personalization layer that is invisible to the user it serves.</p></li>
-<li><p>Adding an explainer for “why you are seeing this” builds user trust</p></li>
+<li><p>Adding an explainer for “why you are seeing this” builds user trust.</p></li>
 </ul>
 </section>
 <section id="cross-sport-and-offseason-bridging" class="level3">
@@ -685,7 +685,7 @@ Table&nbsp;1: Comparison of recommender system characteristics across three doma
 <h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
 <p>This analysis is constrained in several respects, and its conclusions should be read accordingly.</p>
 <ol type="1">
-<li>The architectural claims are inference, not disclosure. The WNBA has published no engineering account of the app’s recommendation logic</li>
+<li>The architectural claims are inference, not disclosure. The WNBA has published no engineering account of the app’s recommendation logic.</li>
 <li>Personalization may be server-side and therefore invisible. Black-box inspection cannot distinguish between a system that does not use implicit behavioral signal and one that uses it without surfacing any explanation.</li>
 <li>Observation was limited in scope and timing. Findings derive from a single user account over a short period, with no comparison across accounts and no visibility into A/B variants.</li>
 <li>Observation occurred outside the competitive season. Game-centric surfaces, including the Games and Watch tabs, could not be evaluated in their in-season state, so conclusions about broadcast ranking and game-state awareness rest on the offseason configuration of the app.</li>
