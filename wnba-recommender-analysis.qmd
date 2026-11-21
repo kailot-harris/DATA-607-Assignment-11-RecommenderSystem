@@ -287,15 +287,15 @@ knitr::kable(comparison)
 
 ### 2. Recommend *broadcasts*, not just content
 
-- The fan’s operative question is where and when to watch, but the recommendation unit appears to be content rather than a viewable broadcast
+- The fan’s operative question is where and when to watch, but the recommendation unit appears to be content rather than a viewable broadcast.
 
-- Ranking tonight’s slate by predicted interest, filtered by accessible carriers and displayed with local tipoff time, would address the discovery problem identified at the outset
+- Ranking tonight’s slate by predicted interest, filtered by accessible carriers and displayed with local tipoff time, would address the discovery problem identified at the outset.
 
-- Roku’s Women’s Sports Zone demonstrates demand for this capability as a third-party aggregator [@roku-wsz], which is precisely the position the league says it wants to occupy itself [@deloitte-wnba]
+- Roku’s Women’s Sports Zone demonstrates demand for this capability as a third-party aggregator [@roku-wsz], which is precisely the position the league says it wants to occupy itself [@deloitte-wnba].
 
 ### 3. Time-aware ranking
 
-- While content recommenders generally treat relevance as stable, live sports deal with relevance growth and decay as temporal phenomena
+- While content recommenders generally treat relevance as stable, live sports deal with relevance growth and decay as temporal phenomena.
 
 - Ranking should be an explicit function of game state:
 
@@ -303,17 +303,29 @@ knitr::kable(comparison)
 
   - in-game - surface live scoring for followed teams;
 
-  - post-game - decay toward recaps within 24 to 48 hours
+  - post-game - decay toward recaps within 24 to 48 hours.
 
 ### 4. Spoiler-aware personalization
 
-- The app implements Hide Scores as a global manual toggle, forcing a choice between all scores and none
+- The app implements Hide Scores as a global manual toggle, forcing a choice between all scores and none.
+
+- The system already knows which teams a user follows, which of those played, and whether the user has opened the recap:
+
+  - deferring score-revealing modules under those conditions converts a blunt setting into a personalized behavior.
 
 ### 5. Explainability
 
+- No observed module explains why it appears, leaving a personalization layer that is invisible to the user it serves.
+
+- Adding an explainer for "why you are seeing this" builds user trust
+
 ### 6. Cross-sport and offseason bridging
 
-### Evaluation plan
+- The WNBA season occupies roughly five months, making retention across the remaining seven a recommender problem (currently solved through editorial draft programming).
+
+- Extending recommendations to competitions where followed players appear (e.g. Unrivaled) would maintain the relationship through the gap
+
+  - Though, this cuts against the league’s stated aim of consolidating attention within its own ecosystem [@deloitte-wnba]
 
 ------------------------------------------------------------------------
 
