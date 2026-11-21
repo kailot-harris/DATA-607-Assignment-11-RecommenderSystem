@@ -260,7 +260,6 @@ div.csl-indent {
   <li><a href="#spoiler-aware-personalization" id="toc-spoiler-aware-personalization" class="nav-link" data-scroll-target="#spoiler-aware-personalization">4. Spoiler-aware personalization</a></li>
   <li><a href="#explainability" id="toc-explainability" class="nav-link" data-scroll-target="#explainability">5. Explainability</a></li>
   <li><a href="#cross-sport-and-offseason-bridging" id="toc-cross-sport-and-offseason-bridging" class="nav-link" data-scroll-target="#cross-sport-and-offseason-bridging">6. Cross-sport and offseason bridging</a></li>
-  <li><a href="#evaluation-plan" id="toc-evaluation-plan" class="nav-link" data-scroll-target="#evaluation-plan">Evaluation plan</a></li>
   </ul></li>
   <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
@@ -306,7 +305,7 @@ div.csl-indent {
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
 <p>This assignment analyzes a commercial recommender system through the Scenario Design framework: the WNBA App <span class="citation" data-cites="wnba-app">(<a href="#ref-wnba-app" role="doc-biblioref">Women’s National Basketball Association 2026</a>)</span>, a central hub for following teams and players, reading box scores, and, most critically, deciding which game to watch next.</p>
-<p>Women’s sports constitute a rapidly growing market. The 2025 WNBA season was the most-watched in league history on ESPN platforms, with regular-season telecasts averaging 1.3 million viewers, a six percent year-over-year increase and the network’s highest regular-season average on record <span class="citation" data-cites="espn-viewership-2025">(<a href="#ref-espn-viewership-2025" role="doc-biblioref">Barrett Media 2025</a>)</span>. Attendance followed the same trajectory, surpassing three million total regular-season attendees and setting a league average record of 10,954 per game <span class="citation" data-cites="fos-attendance-2025">(<a href="#ref-fos-attendance-2025" role="doc-biblioref">Front Office Sports 2025a</a>)</span>.</p>
+<p>Women’s sports constitute a rapidly growing market. The 2025 WNBA season was the most-watched WNBA regular season in ESPN’s history, with regular-season telecasts averaging 1.3 million viewers, a six percent year-over-year increase and the network’s highest regular-season average on record <span class="citation" data-cites="espn-viewership-2025">(<a href="#ref-espn-viewership-2025" role="doc-biblioref">Barrett Media 2025</a>)</span>. Attendance followed the same trajectory, surpassing three million total regular-season attendees and setting a league average record of 10,954 per game <span class="citation" data-cites="fos-attendance-2025">(<a href="#ref-fos-attendance-2025" role="doc-biblioref">Front Office Sports 2025a</a>)</span>.</p>
 <p>Growth has not, however, resolved the structural fragmentation of the market. Broadcast rights are distributed across ESPN, Amazon Prime, Paramount+, Ion, CBS, and League Pass, requiring viewers to navigate multiple media properties to follow even a single team. The effect of this fragmentation is visible in the viewership figures themselves: measured across ESPN networks, Ion, and CBS collectively, the 2025 season averaged 969,000 viewers, a three percent increase <span class="citation" data-cites="fos-viewership-2025">(<a href="#ref-fos-viewership-2025" role="doc-biblioref">Front Office Sports 2025b</a>)</span>. The divergence between the ESPN-only and all-network averages reflects an audience divided among carriers rather than consolidated within any one of them. For the WNBA, this produces a core product problem of discovery: how a fan determines, and subsequently accesses, the next game to watch. A discovery problem under conditions of fragmentation is definitionally a recommendation problem, which positions the WNBA App as a recommender system before it is a streaming service.</p>
 <p>This problem is further complicated by a heterogeneous user base comprising omnivorous fans, who follow storylines across the league; team-loyal fans, who rarely stray from a single franchise; and new fans, who have yet to form an allegiance. Given the recent surge in viewership and attendance, this third group represents a disproportionately large share of the user population, and it defines the system’s central technical constraint: the application must generate recommendations for users about whom it holds no prior information. These three segments constitute three distinct frontiers for the recommender.</p>
 <p>The application was rebuilt by Deloitte, who subsequently published a retrospective case study documenting the engagement <span class="citation" data-cites="deloitte-wnba">(<a href="#ref-deloitte-wnba" role="doc-biblioref">Deloitte Digital 2026</a>)</span>. That document affords an unusually direct view of the organization’s stated objectives, a vantage rarely available when reverse engineering a commercial system.</p>
@@ -322,7 +321,7 @@ div.csl-indent {
 <ul>
 <li>Recommendations have a short half-life: their importance decays as the time-to-tipoff decreases for each game</li>
 </ul></li>
-<li><p>Small catalog of possible recommendations portend collaborative filtering implications</p>
+<li><p>Small catalog of possible recommendations raise questions about collaborative filtering implications</p>
 <ul>
 <li><p>15 teams with 11-12 active players each and 44 regular season games played per team (plus a variable number of playoff games) translates into 330 total regular season games</p></li>
 <li><p>This brings into question whether item-to-item collaborative filtering is effective in this domain</p></li>
@@ -346,8 +345,9 @@ div.csl-indent {
 </section>
 <section id="what-are-their-key-goals" class="level4">
 <h4 class="anchored" data-anchor-id="what-are-their-key-goals">What are their key goals?</h4>
-<p>According the the Deloitte case study <span class="citation" data-cites="deloitte-wnba">(<a href="#ref-deloitte-wnba" role="doc-biblioref">Deloitte Digital 2026</a>)</span>, the goals were:</p>
+<p>According to the Deloitte case study <span class="citation" data-cites="deloitte-wnba">(<a href="#ref-deloitte-wnba" role="doc-biblioref">Deloitte Digital 2026</a>)</span>, the goals were:</p>
 <ul>
+<li><p>Direct fan relationships</p></li>
 <li><p>Strengthen fan relationships</p></li>
 <li><p>Increase fan retention</p></li>
 <li><p>Expand League Pass subscriptions</p></li>
@@ -386,13 +386,13 @@ div.csl-indent {
 <h3 class="anchored" data-anchor-id="scenario-design-2-the-customer-wnba-fans">Scenario Design 2: The Customer (WNBA Fans)</h3>
 <section id="who-are-the-target-users-1" class="level4">
 <h4 class="anchored" data-anchor-id="who-are-the-target-users-1">Who are the target users?</h4>
-<p>Three main personas define the target users, according the the Deloitte report <span class="citation" data-cites="deloitte-wnba">(<a href="#ref-deloitte-wnba" role="doc-biblioref">Deloitte Digital 2026</a>)</span>:</p>
+<p>The Deloitte report describes a fan base ranging from lifelong followers to first-time viewers <span class="citation" data-cites="deloitte-wnba">(<a href="#ref-deloitte-wnba" role="doc-biblioref">Deloitte Digital 2026</a>)</span> . For the purposes of this analysis, that range is grouped into three unique personas, each of which implies a distinct recommendation objective:</p>
 <ul>
 <li><p>The rookie follower: came to the app to follow one player, no established team loyalty</p></li>
 <li><p>The team loyalist: single-team fan, high frequency user, wants depth of experience</p></li>
 <li><p>The league omnivore: follows storylines, stats, and the league in its entirety</p></li>
 </ul>
-<p>Each distinct persona implies a unique recommendatoin objective.</p>
+<p>Each distinct persona implies a unique recommendation objective.</p>
 </section>
 <section id="what-are-their-key-goals-1" class="level4">
 <h4 class="anchored" data-anchor-id="what-are-their-key-goals-1">What are their key goals?</h4>
@@ -513,10 +513,10 @@ Figure&nbsp;1: WNBA App Interface, observed November 12, 2026
 <section id="what-the-public-record-tells-us" class="level3">
 <h3 class="anchored" data-anchor-id="what-the-public-record-tells-us">What the public record tells us</h3>
 <ul>
-<li><p>Deloitte reports re-architecting the app ecosystem for scalability and building a modular, data-driven infrastructure to support advanced personalization, with a release cadence informed by analytics and social listening [@deloitte-wnba].</p></li>
-<li><p>The league frames the WNBA ID as the means by which users select a favorite team, follow unlimited players, and receive personalized content and updates [@svg-wnba-id].</p></li>
+<li><p>Deloitte reports re-architecting the app ecosystem for scalability and building a modular, data-driven infrastructure to support advanced personalization, with a release cadence informed by analytics and social listening [@deloitte-wnba] .</p></li>
+<li><p>The league frames the WNBA ID as the means by which users select a favorite team, follow unlimited players, and receive personalized content and updates [@svg-wnba-id] .</p></li>
 <li><p>Deloitte’s document is client-facing marketing material, and its engagement metrics derive from league-internal research rather than independent measurement.</p></li>
-<li><p>The WNBA has published no engineering blog comparable to the New York Times Open series and no paper comparable to Linden et al.</p></li>
+<li><p>The WNBA has published no engineering blog comparable to the New York Times Open series and no paper comparable to Linden et al <span class="citation" data-cites="linden2003">(<a href="#ref-linden2003" role="doc-biblioref">Linden et al. 2003</a>)</span> .</p></li>
 <li><p>“Advanced personalization” appears to describe infrastructural readiness rather than a deployed learned model, given the declarative, user-controlled mechanisms actually visible in the app</p></li>
 </ul>
 </section>
@@ -633,46 +633,76 @@ Table&nbsp;1: Comparison of recommender system characteristics across three doma
 <section id="recommend-broadcasts-not-just-content" class="level3">
 <h3 class="anchored" data-anchor-id="recommend-broadcasts-not-just-content">2. Recommend <em>broadcasts</em>, not just content</h3>
 <ul>
-<li><p>The fan’s operative question is where and when to watch, but the recommendation unit appears to be content rather than a viewable broadcast</p></li>
-<li><p>Ranking tonight’s slate by predicted interest, filtered by accessible carriers and displayed with local tipoff time, would address the discovery problem identified at the outset</p></li>
-<li><p>Roku’s Women’s Sports Zone demonstrates demand for this capability as a third-party aggregator <span class="citation" data-cites="roku-wsz">(<a href="#ref-roku-wsz" role="doc-biblioref">Roku 2026</a>)</span>, which is precisely the position the league says it wants to occupy itself <span class="citation" data-cites="deloitte-wnba">(<a href="#ref-deloitte-wnba" role="doc-biblioref">Deloitte Digital 2026</a>)</span></p></li>
+<li><p>The fan’s operative question is where and when to watch, but the recommendation unit appears to be content rather than a viewable broadcast.</p></li>
+<li><p>Ranking tonight’s slate by predicted interest, filtered by accessible carriers and displayed with local tipoff time, would address the discovery problem identified at the outset.</p></li>
+<li><p>Roku’s Women’s Sports Zone demonstrates demand for this capability as a third-party aggregator <span class="citation" data-cites="roku-wsz">(<a href="#ref-roku-wsz" role="doc-biblioref">Roku 2026</a>)</span>, which is precisely the position the league says it wants to occupy itself <span class="citation" data-cites="deloitte-wnba">(<a href="#ref-deloitte-wnba" role="doc-biblioref">Deloitte Digital 2026</a>)</span>.</p></li>
 </ul>
 </section>
 <section id="time-aware-ranking" class="level3">
 <h3 class="anchored" data-anchor-id="time-aware-ranking">3. Time-aware ranking</h3>
 <ul>
-<li><p>While content recommenders generally treat relevance as stable, live sports deal with relevance growth and decay as temporal phenomena</p></li>
+<li><p>While content recommenders generally treat relevance as stable, live sports deal with relevance growth and decay as temporal phenomena.</p></li>
 <li><p>Ranking should be an explicit function of game state:</p>
 <ul>
 <li><p>pre-game - surface the slate and carrier;</p></li>
 <li><p>in-game - surface live scoring for followed teams;</p></li>
-<li><p>post-game - decay toward recaps within 24 to 48 hours</p></li>
+<li><p>post-game - decay toward recaps within 24 to 48 hours.</p></li>
 </ul></li>
 </ul>
 </section>
 <section id="spoiler-aware-personalization" class="level3">
 <h3 class="anchored" data-anchor-id="spoiler-aware-personalization">4. Spoiler-aware personalization</h3>
 <ul>
-<li>The app implements Hide Scores as a global manual toggle, forcing a choice between all scores and none</li>
+<li><p>The app implements Hide Scores as a global manual toggle, forcing a choice between all scores and none.</p></li>
+<li><p>The system already knows which teams a user follows, which of those played, and whether the user has opened the recap:</p>
+<ul>
+<li>deferring score-revealing modules under those conditions converts a blunt setting into a personalized behavior.</li>
+</ul></li>
 </ul>
 </section>
 <section id="explainability" class="level3">
 <h3 class="anchored" data-anchor-id="explainability">5. Explainability</h3>
+<ul>
+<li><p>No observed module explains why it appears, leaving a personalization layer that is invisible to the user it serves.</p></li>
+<li><p>Adding an explainer for “why you are seeing this” builds user trust</p></li>
+</ul>
 </section>
 <section id="cross-sport-and-offseason-bridging" class="level3">
 <h3 class="anchored" data-anchor-id="cross-sport-and-offseason-bridging">6. Cross-sport and offseason bridging</h3>
-</section>
-<section id="evaluation-plan" class="level3">
-<h3 class="anchored" data-anchor-id="evaluation-plan">Evaluation plan</h3>
+<ul>
+<li><p>The WNBA season occupies roughly five months, making retention across the remaining seven a recommender problem (currently solved through editorial draft programming).</p></li>
+<li><p>Extending recommendations to competitions where followed players appear (e.g.&nbsp;Unrivaled) would maintain the relationship through the gap</p>
+<ul>
+<li>Though, this cuts against the league’s stated aim of consolidating attention within its own ecosystem <span class="citation" data-cites="deloitte-wnba">(<a href="#ref-deloitte-wnba" role="doc-biblioref">Deloitte Digital 2026</a>)</span>.</li>
+</ul></li>
+</ul>
 <hr>
 </section>
 </section>
 <section id="limitations" class="level2">
 <h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
+<p>This analysis is constrained in several respects, and its conclusions should be read accordingly.</p>
+<ol type="1">
+<li>The architectural claims are inference, not disclosure. The WNBA has published no engineering account of the app’s recommendation logic</li>
+<li>Personalization may be server-side and therefore invisible. Black-box inspection cannot distinguish between a system that does not use implicit behavioral signal and one that uses it without surfacing any explanation.</li>
+<li>Observation was limited in scope and timing. Findings derive from a single user account over a short period, with no comparison across accounts and no visibility into A/B variants.</li>
+<li>The primary organizational source is promotional. Deloitte’s case study is client-facing marketing material, and its reported engagement figures derive from league-internal research rather than independent measurement <span class="citation" data-cites="deloitte-wnba">(<a href="#ref-deloitte-wnba" role="doc-biblioref">Deloitte Digital 2026</a>)</span> .</li>
+<li>Catalog figures are season-specific. Team counts and roster sizes reflect the 2026 season and will change as the league continues to expand. The league has grown from twelve teams to fifteen in two seasons and has announced plans to reach eighteen.</li>
+</ol>
 <hr>
 </section>
 <section id="conclusion" class="level2">
 <h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>The WNBA App inverts the problem that motivated the canonical recommender literature. Amazon’s item-to-item collaborative filtering was engineered to make recommendation tractable across millions of persistent items for users with accumulated purchase histories <span class="citation" data-cites="linden2003">(<a href="#ref-linden2003" role="doc-biblioref">Linden et al. 2003</a>)</span>. The WNBA operates a catalog in the hundreds, composed substantially of events that are relevant for hours rather than years, and serves a user population in which newcomers constitute a disproportionate share. The method that solved Amazon’s problem addresses almost none of these conditions. What the observable system does, instead, is a defensible response to those constraints rather than a gap. The real opportunities lie in the dimension neither assigned paper addresses:</p>
+<ul>
+<li><p>An article is always readable and a product always purchasable, but a recommended game may be unwatchable depending on which carrier holds the rights and whether the user subscribes.</p></li>
+<li><p>Relevance rises toward tipoff and collapses afterward, which no static content recommender accounts for.</p></li>
+<li><p>A single onboarding signal, expanded through franchise and schedule relationships, addresses cold start without behavioral data.</p></li>
+<li><p>The league’s interest in time-in-app and subscription conversion does not map cleanly onto the fan’s interest in finding one game and leaving.</p>
+<ul>
+<li>Recognizing that divergence, rather than assuming alignment, is what distinguishes designing for users from designing for metrics.</li>
+</ul></li>
+</ul>
 <hr>
 </section>
 <section id="references" class="level2">

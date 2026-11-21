@@ -22,7 +22,7 @@ bibliography: references.bib
 
 This assignment analyzes a commercial recommender system through the Scenario Design framework: the WNBA App [@wnba-app], a central hub for following teams and players, reading box scores, and, most critically, deciding which game to watch next.
 
-Women’s sports constitute a rapidly growing market. The 2025 WNBA season was the most-watched in league history on ESPN platforms, with regular-season telecasts averaging 1.3 million viewers, a six percent year-over-year increase and the network’s highest regular-season average on record [@espn-viewership-2025]. Attendance followed the same trajectory, surpassing three million total regular-season attendees and setting a league average record of 10,954 per game [@fos-attendance-2025].
+Women’s sports constitute a rapidly growing market. The 2025 WNBA season was the most-watched WNBA regular season in ESPN's history, with regular-season telecasts averaging 1.3 million viewers, a six percent year-over-year increase and the network’s highest regular-season average on record [@espn-viewership-2025]. Attendance followed the same trajectory, surpassing three million total regular-season attendees and setting a league average record of 10,954 per game [@fos-attendance-2025].
 
 Growth has not, however, resolved the structural fragmentation of the market. Broadcast rights are distributed across ESPN, Amazon Prime, Paramount+, Ion, CBS, and League Pass, requiring viewers to navigate multiple media properties to follow even a single team. The effect of this fragmentation is visible in the viewership figures themselves: measured across ESPN networks, Ion, and CBS collectively, the 2025 season averaged 969,000 viewers, a three percent increase [@fos-viewership-2025]. The divergence between the ESPN-only and all-network averages reflects an audience divided among carriers rather than consolidated within any one of them. For the WNBA, this produces a core product problem of discovery: how a fan determines, and subsequently accesses, the next game to watch. A discovery problem under conditions of fragmentation is definitionally a recommendation problem, which positions the WNBA App as a recommender system before it is a streaming service.
 
@@ -42,7 +42,7 @@ The application was rebuilt by Deloitte, who subsequently published a retrospect
 
   - Recommendations have a short half-life: their importance decays as the time-to-tipoff decreases for each game
 
-- Small catalog of possible recommendations portend collaborative filtering implications
+- Small catalog of possible recommendations raise questions about collaborative filtering implications
 
   - 15 teams with 11-12 active players each and 44 regular season games played per team (plus a variable number of playoff games) translates into 330 total regular season games
 
@@ -66,7 +66,9 @@ Scenario design asks three questions. Because the WNBA App serves both the leagu
 
 #### What are their key goals?
 
-According the the Deloitte case study [@deloitte-wnba], the goals were:
+According to the Deloitte case study [@deloitte-wnba], the goals were:
+
+- Direct fan relationships
 
 - Strengthen fan relationships
 
@@ -106,7 +108,7 @@ According the the Deloitte case study [@deloitte-wnba], the goals were:
 
 #### Who are the target users?
 
-Three main personas define the target users, according the the Deloitte report [@deloitte-wnba]:
+The Deloitte report describes a fan base ranging from lifelong followers to first-time viewers [@deloitte-wnba] . For the purposes of this analysis, that range is grouped into three unique personas, each of which implies a distinct recommendation objective:
 
 - The rookie follower: came to the app to follow one player, no established team loyalty
 
@@ -114,7 +116,7 @@ Three main personas define the target users, according the the Deloitte report [
 
 - The league omnivore: follows storylines, stats, and the league in its entirety
 
-Each distinct persona implies a unique recommendatoin objective.
+Each distinct persona implies a unique recommendation objective.
 
 #### What are their key goals?
 
@@ -204,13 +206,13 @@ knitr::include_graphics(c(
 
 ### What the public record tells us
 
-- Deloitte reports re-architecting the app ecosystem for scalability and building a modular, data-driven infrastructure to support advanced personalization, with a release cadence informed by analytics and social listening \[\@deloitte-wnba\].
+- Deloitte reports re-architecting the app ecosystem for scalability and building a modular, data-driven infrastructure to support advanced personalization, with a release cadence informed by analytics and social listening \[\@deloitte-wnba\] .
 
-- The league frames the WNBA ID as the means by which users select a favorite team, follow unlimited players, and receive personalized content and updates \[\@svg-wnba-id\].
+- The league frames the WNBA ID as the means by which users select a favorite team, follow unlimited players, and receive personalized content and updates \[\@svg-wnba-id\] .
 
 - Deloitte’s document is client-facing marketing material, and its engagement metrics derive from league-internal research rather than independent measurement.
 
-- The WNBA has published no engineering blog comparable to the New York Times Open series and no paper comparable to Linden et al.
+- The WNBA has published no engineering blog comparable to the New York Times Open series and no paper comparable to Linden et al [@linden2003] .
 
 - “Advanced personalization” appears to describe infrastructural readiness rather than a deployed learned model, given the declarative, user-controlled mechanisms actually visible in the app
 
@@ -325,15 +327,35 @@ knitr::kable(comparison)
 
 - Extending recommendations to competitions where followed players appear (e.g. Unrivaled) would maintain the relationship through the gap
 
-  - Though, this cuts against the league’s stated aim of consolidating attention within its own ecosystem [@deloitte-wnba]
+  - Though, this cuts against the league’s stated aim of consolidating attention within its own ecosystem [@deloitte-wnba].
 
 ------------------------------------------------------------------------
 
 ## Limitations
 
+This analysis is constrained in several respects, and its conclusions should be read accordingly.
+
+1.  The architectural claims are inference, not disclosure. The WNBA has published no engineering account of the app’s recommendation logic
+2.  Personalization may be server-side and therefore invisible. Black-box inspection cannot distinguish between a system that does not use implicit behavioral signal and one that uses it without surfacing any explanation.
+3.  Observation was limited in scope and timing. Findings derive from a single user account over a short period, with no comparison across accounts and no visibility into A/B variants.
+4.  The primary organizational source is promotional. Deloitte’s case study is client-facing marketing material, and its reported engagement figures derive from league-internal research rather than independent measurement [@deloitte-wnba] .
+5.  Catalog figures are season-specific. Team counts and roster sizes reflect the 2026 season and will change as the league continues to expand. The league has grown from twelve teams to fifteen in two seasons and has announced plans to reach eighteen.
+
 ------------------------------------------------------------------------
 
 ## Conclusion
+
+The WNBA App inverts the problem that motivated the canonical recommender literature. Amazon’s item-to-item collaborative filtering was engineered to make recommendation tractable across millions of persistent items for users with accumulated purchase histories [@linden2003]. The WNBA operates a catalog in the hundreds, composed substantially of events that are relevant for hours rather than years, and serves a user population in which newcomers constitute a disproportionate share. The method that solved Amazon’s problem addresses almost none of these conditions. What the observable system does, instead, is a defensible response to those constraints rather than a gap. The real opportunities lie in the dimension neither assigned paper addresses:
+
+- An article is always readable and a product always purchasable, but a recommended game may be unwatchable depending on which carrier holds the rights and whether the user subscribes.
+
+- Relevance rises toward tipoff and collapses afterward, which no static content recommender accounts for.
+
+- A single onboarding signal, expanded through franchise and schedule relationships, addresses cold start without behavioral data.
+
+- The league’s interest in time-in-app and subscription conversion does not map cleanly onto the fan’s interest in finding one game and leaving.
+
+  - Recognizing that divergence, rather than assuming alignment, is what distinguishes designing for users from designing for metrics.
 
 ------------------------------------------------------------------------
 
