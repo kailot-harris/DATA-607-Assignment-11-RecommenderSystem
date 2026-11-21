@@ -57,15 +57,177 @@ div.csl-indent {
 <script src="wnba-recommender-analysis_files/libs/quarto-html/tippy.umd.min.js"></script>
 <script src="wnba-recommender-analysis_files/libs/quarto-html/anchor.min.js"></script>
 <link href="wnba-recommender-analysis_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="wnba-recommender-analysis_files/libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="wnba-recommender-analysis_files/libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="wnba-recommender-analysis_files/libs/quarto-html/quarto-syntax-highlighting-dark-b626d73c4c936ccc3cb08be7d45d1df6.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="wnba-recommender-analysis_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="wnba-recommender-analysis_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="wnba-recommender-analysis_files/libs/bootstrap/bootstrap-62e2d20df198e8a01bb734742f2e28cf.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="wnba-recommender-analysis_files/libs/bootstrap/bootstrap-b7e5477073de7410311bbbfdd309c8e4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="wnba-recommender-analysis_files/libs/bootstrap/bootstrap-dark-5f24cf023e044cee6f6f78646bcc928e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 
 
 </head>
 
-<body class="quarto-light">
+<body class="quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
 <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
@@ -73,40 +235,41 @@ div.csl-indent {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">1</span> Introduction</a>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a>
   <ul class="collapse">
-  <li><a href="#why-this-system-is-interesting" id="toc-why-this-system-is-interesting" class="nav-link" data-scroll-target="#why-this-system-is-interesting"><span class="header-section-number">1.1</span> Why this system is interesting</a></li>
+  <li><a href="#why-this-system-is-interesting" id="toc-why-this-system-is-interesting" class="nav-link" data-scroll-target="#why-this-system-is-interesting">Why this system is interesting</a></li>
   </ul></li>
-  <li><a href="#scenario-design-analysis" id="toc-scenario-design-analysis" class="nav-link" data-scroll-target="#scenario-design-analysis"><span class="header-section-number">2</span> Scenario Design Analysis</a>
+  <li><a href="#scenario-design-analysis" id="toc-scenario-design-analysis" class="nav-link" data-scroll-target="#scenario-design-analysis">Scenario Design Analysis</a>
   <ul class="collapse">
-  <li><a href="#scenario-design-1-the-organization-wnba-wnba-digital-products" id="toc-scenario-design-1-the-organization-wnba-wnba-digital-products" class="nav-link" data-scroll-target="#scenario-design-1-the-organization-wnba-wnba-digital-products"><span class="header-section-number">2.1</span> Scenario Design 1: The Organization (WNBA / WNBA Digital Products)</a></li>
-  <li><a href="#scenario-design-2-the-customer-wnba-fans" id="toc-scenario-design-2-the-customer-wnba-fans" class="nav-link" data-scroll-target="#scenario-design-2-the-customer-wnba-fans"><span class="header-section-number">2.2</span> Scenario Design 2: The Customer (WNBA Fans)</a></li>
-  <li><a href="#where-the-two-scenarios-conflict" id="toc-where-the-two-scenarios-conflict" class="nav-link" data-scroll-target="#where-the-two-scenarios-conflict"><span class="header-section-number">2.3</span> Where the two scenarios conflict</a></li>
+  <li><a href="#scenario-design-1-the-organization-wnba-wnba-digital-products" id="toc-scenario-design-1-the-organization-wnba-wnba-digital-products" class="nav-link" data-scroll-target="#scenario-design-1-the-organization-wnba-wnba-digital-products">Scenario Design 1: The Organization (WNBA / WNBA Digital Products)</a></li>
+  <li><a href="#scenario-design-2-the-customer-wnba-fans" id="toc-scenario-design-2-the-customer-wnba-fans" class="nav-link" data-scroll-target="#scenario-design-2-the-customer-wnba-fans">Scenario Design 2: The Customer (WNBA Fans)</a></li>
+  <li><a href="#where-the-two-scenarios-conflict" id="toc-where-the-two-scenarios-conflict" class="nav-link" data-scroll-target="#where-the-two-scenarios-conflict">Where the two scenarios conflict</a></li>
   </ul></li>
-  <li><a href="#reverse-engineering-the-system" id="toc-reverse-engineering-the-system" class="nav-link" data-scroll-target="#reverse-engineering-the-system"><span class="header-section-number">3</span> Reverse Engineering the System</a>
+  <li><a href="#reverse-engineering-the-system" id="toc-reverse-engineering-the-system" class="nav-link" data-scroll-target="#reverse-engineering-the-system">Reverse Engineering the System</a>
   <ul class="collapse">
-  <li><a href="#observable-evidence-from-the-interface" id="toc-observable-evidence-from-the-interface" class="nav-link" data-scroll-target="#observable-evidence-from-the-interface"><span class="header-section-number">3.1</span> Observable evidence from the interface</a></li>
-  <li><a href="#what-the-public-record-tells-us" id="toc-what-the-public-record-tells-us" class="nav-link" data-scroll-target="#what-the-public-record-tells-us"><span class="header-section-number">3.2</span> What the public record tells us</a></li>
-  <li><a href="#my-inferred-architecture" id="toc-my-inferred-architecture" class="nav-link" data-scroll-target="#my-inferred-architecture"><span class="header-section-number">3.3</span> My inferred architecture</a></li>
-  <li><a href="#comparison-to-the-assigned-papers" id="toc-comparison-to-the-assigned-papers" class="nav-link" data-scroll-target="#comparison-to-the-assigned-papers"><span class="header-section-number">3.4</span> Comparison to the assigned papers</a></li>
+  <li><a href="#observable-evidence-from-the-interface" id="toc-observable-evidence-from-the-interface" class="nav-link" data-scroll-target="#observable-evidence-from-the-interface">Observable evidence from the interface</a></li>
+  <li><a href="#what-the-public-record-tells-us" id="toc-what-the-public-record-tells-us" class="nav-link" data-scroll-target="#what-the-public-record-tells-us">What the public record tells us</a></li>
+  <li><a href="#my-inferred-architecture" id="toc-my-inferred-architecture" class="nav-link" data-scroll-target="#my-inferred-architecture">My inferred architecture</a></li>
+  <li><a href="#comparison-to-the-assigned-papers" id="toc-comparison-to-the-assigned-papers" class="nav-link" data-scroll-target="#comparison-to-the-assigned-papers">Comparison to the assigned papers</a></li>
   </ul></li>
-  <li><a href="#recommendations-for-improvement" id="toc-recommendations-for-improvement" class="nav-link" data-scroll-target="#recommendations-for-improvement"><span class="header-section-number">4</span> Recommendations for Improvement</a>
+  <li><a href="#recommendations-for-improvement" id="toc-recommendations-for-improvement" class="nav-link" data-scroll-target="#recommendations-for-improvement">Recommendations for Improvement</a>
   <ul class="collapse">
-  <li><a href="#treat-cold-start-as-the-primary-design-case-not-an-edge-case" id="toc-treat-cold-start-as-the-primary-design-case-not-an-edge-case" class="nav-link" data-scroll-target="#treat-cold-start-as-the-primary-design-case-not-an-edge-case"><span class="header-section-number">4.1</span> 1. Treat cold start as the primary design case, not an edge case</a></li>
-  <li><a href="#recommend-broadcasts-not-just-content" id="toc-recommend-broadcasts-not-just-content" class="nav-link" data-scroll-target="#recommend-broadcasts-not-just-content"><span class="header-section-number">4.2</span> 2. Recommend <em>broadcasts</em>, not just content</a></li>
-  <li><a href="#time-aware-ranking" id="toc-time-aware-ranking" class="nav-link" data-scroll-target="#time-aware-ranking"><span class="header-section-number">4.3</span> 3. Time-aware ranking</a></li>
-  <li><a href="#spoiler-aware-personalization" id="toc-spoiler-aware-personalization" class="nav-link" data-scroll-target="#spoiler-aware-personalization"><span class="header-section-number">4.4</span> 4. Spoiler-aware personalization</a></li>
-  <li><a href="#explainability" id="toc-explainability" class="nav-link" data-scroll-target="#explainability"><span class="header-section-number">4.5</span> 5. Explainability</a></li>
-  <li><a href="#cross-sport-and-offseason-bridging" id="toc-cross-sport-and-offseason-bridging" class="nav-link" data-scroll-target="#cross-sport-and-offseason-bridging"><span class="header-section-number">4.6</span> 6. Cross-sport and offseason bridging</a></li>
-  <li><a href="#evaluation-plan" id="toc-evaluation-plan" class="nav-link" data-scroll-target="#evaluation-plan"><span class="header-section-number">4.7</span> Evaluation plan</a></li>
+  <li><a href="#treat-cold-start-as-the-primary-design-case-not-an-edge-case" id="toc-treat-cold-start-as-the-primary-design-case-not-an-edge-case" class="nav-link" data-scroll-target="#treat-cold-start-as-the-primary-design-case-not-an-edge-case">1. Treat cold start as the primary design case, not an edge case</a></li>
+  <li><a href="#recommend-broadcasts-not-just-content" id="toc-recommend-broadcasts-not-just-content" class="nav-link" data-scroll-target="#recommend-broadcasts-not-just-content">2. Recommend <em>broadcasts</em>, not just content</a></li>
+  <li><a href="#time-aware-ranking" id="toc-time-aware-ranking" class="nav-link" data-scroll-target="#time-aware-ranking">3. Time-aware ranking</a></li>
+  <li><a href="#spoiler-aware-personalization" id="toc-spoiler-aware-personalization" class="nav-link" data-scroll-target="#spoiler-aware-personalization">4. Spoiler-aware personalization</a></li>
+  <li><a href="#explainability" id="toc-explainability" class="nav-link" data-scroll-target="#explainability">5. Explainability</a></li>
+  <li><a href="#cross-sport-and-offseason-bridging" id="toc-cross-sport-and-offseason-bridging" class="nav-link" data-scroll-target="#cross-sport-and-offseason-bridging">6. Cross-sport and offseason bridging</a></li>
+  <li><a href="#evaluation-plan" id="toc-evaluation-plan" class="nav-link" data-scroll-target="#evaluation-plan">Evaluation plan</a></li>
   </ul></li>
-  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations"><span class="header-section-number">5</span> Limitations</a></li>
-  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion"><span class="header-section-number">6</span> Conclusion</a></li>
-  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">7</span> References</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
 </div>
 <main class="content" id="quarto-document-content">
+
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -140,15 +303,15 @@ div.csl-indent {
 </header>
 
 
-<section id="introduction" class="level2" data-number="1">
-<h2 data-number="1" class="anchored" data-anchor-id="introduction"><span class="header-section-number">1</span> Introduction</h2>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
 <p>This assignment analyzes a commercial recommender system through the Scenario Design framework: the WNBA App <span class="citation" data-cites="wnba-app">(<a href="#ref-wnba-app" role="doc-biblioref">Women’s National Basketball Association 2026</a>)</span>, a central hub for following teams and players, reading box scores, and, most critically, deciding which game to watch next.</p>
-<p>Women’s sports constitute a rapidly growing market. The 2025 WNBA season was the most-watched in league history on ESPN platforms, with regular-season telecasts averaging 1.3 million viewers, a six percent year-over-year increase and the network’s highest regular-season average on record <span class="citation" data-cites="espn-viewership-2025">(<a href="#ref-espn-viewership-2025" role="doc-biblioref">Media 2025</a>)</span>. Attendance followed the same trajectory, surpassing three million total regular-season attendees and setting a league average record of 10,954 per game <span class="citation" data-cites="fos-attendance-2025">(<a href="#ref-fos-attendance-2025" role="doc-biblioref">Front Office Sports 2025a</a>)</span>.</p>
+<p>Women’s sports constitute a rapidly growing market. The 2025 WNBA season was the most-watched in league history on ESPN platforms, with regular-season telecasts averaging 1.3 million viewers, a six percent year-over-year increase and the network’s highest regular-season average on record <span class="citation" data-cites="espn-viewership-2025">(<a href="#ref-espn-viewership-2025" role="doc-biblioref">Barrett Media 2025</a>)</span>. Attendance followed the same trajectory, surpassing three million total regular-season attendees and setting a league average record of 10,954 per game <span class="citation" data-cites="fos-attendance-2025">(<a href="#ref-fos-attendance-2025" role="doc-biblioref">Front Office Sports 2025a</a>)</span>.</p>
 <p>Growth has not, however, resolved the structural fragmentation of the market. Broadcast rights are distributed across ESPN, Amazon Prime, Paramount+, Ion, CBS, and League Pass, requiring viewers to navigate multiple media properties to follow even a single team. The effect of this fragmentation is visible in the viewership figures themselves: measured across ESPN networks, Ion, and CBS collectively, the 2025 season averaged 969,000 viewers, a three percent increase <span class="citation" data-cites="fos-viewership-2025">(<a href="#ref-fos-viewership-2025" role="doc-biblioref">Front Office Sports 2025b</a>)</span>. The divergence between the ESPN-only and all-network averages reflects an audience divided among carriers rather than consolidated within any one of them. For the WNBA, this produces a core product problem of discovery: how a fan determines, and subsequently accesses, the next game to watch. A discovery problem under conditions of fragmentation is definitionally a recommendation problem, which positions the WNBA App as a recommender system before it is a streaming service.</p>
 <p>This problem is further complicated by a heterogeneous user base comprising omnivorous fans, who follow storylines across the league; team-loyal fans, who rarely stray from a single franchise; and new fans, who have yet to form an allegiance. Given the recent surge in viewership and attendance, this third group represents a disproportionately large share of the user population, and it defines the system’s central technical constraint: the application must generate recommendations for users about whom it holds no prior information. These three segments constitute three distinct frontiers for the recommender.</p>
 <p>The application was rebuilt by Deloitte, who subsequently published a retrospective case study documenting the engagement <span class="citation" data-cites="deloitte-wnba">(<a href="#ref-deloitte-wnba" role="doc-biblioref">Deloitte Digital 2026</a>)</span>. That document affords an unusually direct view of the organization’s stated objectives, a vantage rarely available when reverse engineering a commercial system.</p>
-<section id="why-this-system-is-interesting" class="level3" data-number="1.1">
-<h3 data-number="1.1" class="anchored" data-anchor-id="why-this-system-is-interesting"><span class="header-section-number">1.1</span> Why this system is interesting</h3>
+<section id="why-this-system-is-interesting" class="level3">
+<h3 class="anchored" data-anchor-id="why-this-system-is-interesting">Why this system is interesting</h3>
 <ul>
 <li><p>Extreme cold-start user conditions present a tractable, but considerable data problem</p>
 <ul>
@@ -169,20 +332,20 @@ div.csl-indent {
 <hr>
 </section>
 </section>
-<section id="scenario-design-analysis" class="level2" data-number="2">
-<h2 data-number="2" class="anchored" data-anchor-id="scenario-design-analysis"><span class="header-section-number">2</span> Scenario Design Analysis</h2>
+<section id="scenario-design-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="scenario-design-analysis">Scenario Design Analysis</h2>
 <p>Scenario design asks three questions. Because the WNBA App serves both the league and its fans (whose interests overlap but do not coincide), the analysis is performed twice, as the assignment invites.</p>
-<section id="scenario-design-1-the-organization-wnba-wnba-digital-products" class="level3" data-number="2.1">
-<h3 data-number="2.1" class="anchored" data-anchor-id="scenario-design-1-the-organization-wnba-wnba-digital-products"><span class="header-section-number">2.1</span> Scenario Design 1: The Organization (WNBA / WNBA Digital Products)</h3>
-<section id="who-are-the-target-users" class="level4" data-number="2.1.1">
-<h4 data-number="2.1.1" class="anchored" data-anchor-id="who-are-the-target-users"><span class="header-section-number">2.1.1</span> Who are the target users?</h4>
+<section id="scenario-design-1-the-organization-wnba-wnba-digital-products" class="level3">
+<h3 class="anchored" data-anchor-id="scenario-design-1-the-organization-wnba-wnba-digital-products">Scenario Design 1: The Organization (WNBA / WNBA Digital Products)</h3>
+<section id="who-are-the-target-users" class="level4">
+<h4 class="anchored" data-anchor-id="who-are-the-target-users">Who are the target users?</h4>
 <ul>
 <li><p>Internal stakeholders</p></li>
 <li><p>Commercial partners</p></li>
 </ul>
 </section>
-<section id="what-are-their-key-goals" class="level4" data-number="2.1.2">
-<h4 data-number="2.1.2" class="anchored" data-anchor-id="what-are-their-key-goals"><span class="header-section-number">2.1.2</span> What are their key goals?</h4>
+<section id="what-are-their-key-goals" class="level4">
+<h4 class="anchored" data-anchor-id="what-are-their-key-goals">What are their key goals?</h4>
 <p>According the the Deloitte case study <span class="citation" data-cites="deloitte-wnba">(<a href="#ref-deloitte-wnba" role="doc-biblioref">Deloitte Digital 2026</a>)</span>, the goals were:</p>
 <ul>
 <li><p>Strengthen fan relationships</p></li>
@@ -193,8 +356,8 @@ div.csl-indent {
 <li><p>Create scalable sponsorship and monetization opportunities.</p></li>
 </ul>
 </section>
-<section id="how-can-you-help-them-accomplish-those-goals" class="level4" data-number="2.1.3">
-<h4 data-number="2.1.3" class="anchored" data-anchor-id="how-can-you-help-them-accomplish-those-goals"><span class="header-section-number">2.1.3</span> How can you help them accomplish those goals?</h4>
+<section id="how-can-you-help-them-accomplish-those-goals" class="level4">
+<h4 class="anchored" data-anchor-id="how-can-you-help-them-accomplish-those-goals">How can you help them accomplish those goals?</h4>
 <ul>
 <li><p>Fan retention</p>
 <ul>
@@ -219,10 +382,10 @@ div.csl-indent {
 </ul>
 </section>
 </section>
-<section id="scenario-design-2-the-customer-wnba-fans" class="level3" data-number="2.2">
-<h3 data-number="2.2" class="anchored" data-anchor-id="scenario-design-2-the-customer-wnba-fans"><span class="header-section-number">2.2</span> Scenario Design 2: The Customer (WNBA Fans)</h3>
-<section id="who-are-the-target-users-1" class="level4" data-number="2.2.1">
-<h4 data-number="2.2.1" class="anchored" data-anchor-id="who-are-the-target-users-1"><span class="header-section-number">2.2.1</span> Who are the target users?</h4>
+<section id="scenario-design-2-the-customer-wnba-fans" class="level3">
+<h3 class="anchored" data-anchor-id="scenario-design-2-the-customer-wnba-fans">Scenario Design 2: The Customer (WNBA Fans)</h3>
+<section id="who-are-the-target-users-1" class="level4">
+<h4 class="anchored" data-anchor-id="who-are-the-target-users-1">Who are the target users?</h4>
 <p>Three main personas define the target users, according the the Deloitte report <span class="citation" data-cites="deloitte-wnba">(<a href="#ref-deloitte-wnba" role="doc-biblioref">Deloitte Digital 2026</a>)</span>:</p>
 <ul>
 <li><p>The rookie follower: came to the app to follow one player, no established team loyalty</p></li>
@@ -231,8 +394,8 @@ div.csl-indent {
 </ul>
 <p>Each distinct persona implies a unique recommendatoin objective.</p>
 </section>
-<section id="what-are-their-key-goals-1" class="level4" data-number="2.2.2">
-<h4 data-number="2.2.2" class="anchored" data-anchor-id="what-are-their-key-goals-1"><span class="header-section-number">2.2.2</span> What are their key goals?</h4>
+<section id="what-are-their-key-goals-1" class="level4">
+<h4 class="anchored" data-anchor-id="what-are-their-key-goals-1">What are their key goals?</h4>
 <ul>
 <li><p>“Where can I watch a game? When can I watch it?”</p></li>
 <li><p>“What did I miss?”</p></li>
@@ -241,8 +404,8 @@ div.csl-indent {
 <li><p>“I’m new to the WNBA, where do I start?”</p></li>
 </ul>
 </section>
-<section id="how-can-you-help-them-accomplish-those-goals-1" class="level4" data-number="2.2.3">
-<h4 data-number="2.2.3" class="anchored" data-anchor-id="how-can-you-help-them-accomplish-those-goals-1"><span class="header-section-number">2.2.3</span> How can you help them accomplish those goals?</h4>
+<section id="how-can-you-help-them-accomplish-those-goals-1" class="level4">
+<h4 class="anchored" data-anchor-id="how-can-you-help-them-accomplish-those-goals-1">How can you help them accomplish those goals?</h4>
 <ul>
 <li><p>Watchability</p>
 <ul>
@@ -283,16 +446,16 @@ div.csl-indent {
 </ul>
 </section>
 </section>
-<section id="where-the-two-scenarios-conflict" class="level3" data-number="2.3">
-<h3 data-number="2.3" class="anchored" data-anchor-id="where-the-two-scenarios-conflict"><span class="header-section-number">2.3</span> Where the two scenarios conflict</h3>
+<section id="where-the-two-scenarios-conflict" class="level3">
+<h3 class="anchored" data-anchor-id="where-the-two-scenarios-conflict">Where the two scenarios conflict</h3>
 <p>League interests and fan interests collide: time-in-app, League Pass conversion, and revenue metrics are pitted against fans trying to find a live game, catch up on scores, or follow a story. The tension lies between engagement optimization and task-completion.</p>
 <hr>
 </section>
 </section>
-<section id="reverse-engineering-the-system" class="level2" data-number="3">
-<h2 data-number="3" class="anchored" data-anchor-id="reverse-engineering-the-system"><span class="header-section-number">3</span> Reverse Engineering the System</h2>
-<section id="observable-evidence-from-the-interface" class="level3" data-number="3.1">
-<h3 data-number="3.1" class="anchored" data-anchor-id="observable-evidence-from-the-interface"><span class="header-section-number">3.1</span> Observable evidence from the interface</h3>
+<section id="reverse-engineering-the-system" class="level2">
+<h2 class="anchored" data-anchor-id="reverse-engineering-the-system">Reverse Engineering the System</h2>
+<section id="observable-evidence-from-the-interface" class="level3">
+<h3 class="anchored" data-anchor-id="observable-evidence-from-the-interface">Observable evidence from the interface</h3>
 <p>Direct inspection of the WNBA App (observed November 12, 2026) surfaces several structural facts about how personalization is implemented.</p>
 <p>Personalization is gated behind authentication. A WNBA ID sign-in wall precedes any preference capture, and the account is positioned as a cross-surface identity linking WNBA.com and the mobile app. Existing NBA Team Account or NBA ID credentials activate a WNBA ID directly, indicating that the app sits within shared identity infrastructure rather than maintaining a standalone user store. An unauthenticated user receives no personalization.</p>
 <p>Preference capture is explicit and declarative. The Account &amp; Settings screen exposes two inputs: My Teams, which promises personalized content and recommendations and permits starring a single favorite team to pin its content to the top of the feed; and My Players, which permits following individual players, constrained to those on an active roster. The starring mechanic is the most revealing element here: it is a user-specified ranking weight rather than an inferred one.</p>
@@ -347,8 +510,8 @@ Figure&nbsp;1: WNBA App Interface, observed November 12, 2026
 </figure>
 </div>
 </section>
-<section id="what-the-public-record-tells-us" class="level3" data-number="3.2">
-<h3 data-number="3.2" class="anchored" data-anchor-id="what-the-public-record-tells-us"><span class="header-section-number">3.2</span> What the public record tells us</h3>
+<section id="what-the-public-record-tells-us" class="level3">
+<h3 class="anchored" data-anchor-id="what-the-public-record-tells-us">What the public record tells us</h3>
 <ul>
 <li><p>Deloitte reports re-architecting the app ecosystem for scalability and building a modular, data-driven infrastructure to support advanced personalization, with a release cadence informed by analytics and social listening [@deloitte-wnba].</p></li>
 <li><p>The league frames the WNBA ID as the means by which users select a favorite team, follow unlimited players, and receive personalized content and updates [@svg-wnba-id].</p></li>
@@ -357,12 +520,12 @@ Figure&nbsp;1: WNBA App Interface, observed November 12, 2026
 <li><p>“Advanced personalization” appears to describe infrastructural readiness rather than a deployed learned model, given the declarative, user-controlled mechanisms actually visible in the app</p></li>
 </ul>
 </section>
-<section id="my-inferred-architecture" class="level3" data-number="3.3">
-<h3 data-number="3.3" class="anchored" data-anchor-id="my-inferred-architecture"><span class="header-section-number">3.3</span> My inferred architecture</h3>
+<section id="my-inferred-architecture" class="level3">
+<h3 class="anchored" data-anchor-id="my-inferred-architecture">My inferred architecture</h3>
 <ol type="1">
 <li>Explicit preference filtering
 <ol type="1">
-<li>Followed teams and players operate as a filter over a content pool. The evidence is direct: the feature is described in copy as driving personalized content and recommendations, and the starred-team mechanic exposes the ranking weight to the user as a manual control.</li>
+<li>Followed teams and players operate as a filter over a content pool. The evidence is direct: the feature is described in copy as driving personalized content and recommendations <span class="citation" data-cites="svg-wnba-id">(<a href="#ref-svg-wnba-id" role="doc-biblioref">Sports Video Group 2026</a>)</span>, and the starred-team mechanic exposes the ranking weight to the user as a manual control.</li>
 </ol></li>
 <li>Editorial curation with recency decay
 <ol type="1">
@@ -373,10 +536,20 @@ Figure&nbsp;1: WNBA App Interface, observed November 12, 2026
 <ol type="1">
 <li>No observable element confirms that consumption behavior feeds back into ranking. The interface presents no “because you watched” module, no “related to” rail, and no explanation referencing prior activity.</li>
 </ol></li>
+<li>Collaborative filtering
+<ol type="1">
+<li>Three observations argue against item-to-item collaborative filtering in the sense of Linden et al. <span class="citation" data-cites="linden2003">(<a href="#ref-linden2003" role="doc-biblioref">Linden et al. 2003</a>)</span>.
+<ol type="1">
+<li>The catalog is small enough that precomputed similarity tables solve no tractability problem; the method was engineered for catalogs several orders of magnitude larger.</li>
+<li>The restriction of follows to active-roster players indicates an item universe bound to a live roster database rather than to accumulated interaction history, which is the asset collaborative filtering requires.</li>
+<li>The system asks users to state their preferences outright: collaborative filtering is an inference mechanism for preferences a user has not expressed, and where those preferences are captured declaratively, the inference is largely redundant.</li>
+</ol></li>
+<li>The reasonable synthesis is that the WNBA App is a rules-and-curation system with explicit preference filtering layered over it, rather than a learned recommender of the kind the assigned papers describe. This is less a deficiency than a reasonable response to the system’s constraints: with a small catalog, perishable items, and a user population dominated by newcomers, declarative preferences and editorial judgment are defensible substitutes for behavioral inference.</li>
+</ol></li>
 </ol>
 </section>
-<section id="comparison-to-the-assigned-papers" class="level3" data-number="3.4">
-<h3 data-number="3.4" class="anchored" data-anchor-id="comparison-to-the-assigned-papers"><span class="header-section-number">3.4</span> Comparison to the assigned papers</h3>
+<section id="comparison-to-the-assigned-papers" class="level3">
+<h3 class="anchored" data-anchor-id="comparison-to-the-assigned-papers">Comparison to the assigned papers</h3>
 <div class="cell">
 <div id="tbl-comparison" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -447,50 +620,45 @@ Table&nbsp;1: Comparison of recommender system characteristics across three doma
 <hr>
 </section>
 </section>
-<section id="recommendations-for-improvement" class="level2" data-number="4">
-<h2 data-number="4" class="anchored" data-anchor-id="recommendations-for-improvement"><span class="header-section-number">4</span> Recommendations for Improvement</h2>
-<section id="treat-cold-start-as-the-primary-design-case-not-an-edge-case" class="level3" data-number="4.1">
-<h3 data-number="4.1" class="anchored" data-anchor-id="treat-cold-start-as-the-primary-design-case-not-an-edge-case"><span class="header-section-number">4.1</span> 1. Treat cold start as the primary design case, not an edge case</h3>
+<section id="recommendations-for-improvement" class="level2">
+<h2 class="anchored" data-anchor-id="recommendations-for-improvement">Recommendations for Improvement</h2>
+<section id="treat-cold-start-as-the-primary-design-case-not-an-edge-case" class="level3">
+<h3 class="anchored" data-anchor-id="treat-cold-start-as-the-primary-design-case-not-an-edge-case">1. Treat cold start as the primary design case, not an edge case</h3>
 </section>
-<section id="recommend-broadcasts-not-just-content" class="level3" data-number="4.2">
-<h3 data-number="4.2" class="anchored" data-anchor-id="recommend-broadcasts-not-just-content"><span class="header-section-number">4.2</span> 2. Recommend <em>broadcasts</em>, not just content</h3>
+<section id="recommend-broadcasts-not-just-content" class="level3">
+<h3 class="anchored" data-anchor-id="recommend-broadcasts-not-just-content">2. Recommend <em>broadcasts</em>, not just content</h3>
 </section>
-<section id="time-aware-ranking" class="level3" data-number="4.3">
-<h3 data-number="4.3" class="anchored" data-anchor-id="time-aware-ranking"><span class="header-section-number">4.3</span> 3. Time-aware ranking</h3>
+<section id="time-aware-ranking" class="level3">
+<h3 class="anchored" data-anchor-id="time-aware-ranking">3. Time-aware ranking</h3>
 </section>
-<section id="spoiler-aware-personalization" class="level3" data-number="4.4">
-<h3 data-number="4.4" class="anchored" data-anchor-id="spoiler-aware-personalization"><span class="header-section-number">4.4</span> 4. Spoiler-aware personalization</h3>
+<section id="spoiler-aware-personalization" class="level3">
+<h3 class="anchored" data-anchor-id="spoiler-aware-personalization">4. Spoiler-aware personalization</h3>
 </section>
-<section id="explainability" class="level3" data-number="4.5">
-<h3 data-number="4.5" class="anchored" data-anchor-id="explainability"><span class="header-section-number">4.5</span> 5. Explainability</h3>
+<section id="explainability" class="level3">
+<h3 class="anchored" data-anchor-id="explainability">5. Explainability</h3>
 </section>
-<section id="cross-sport-and-offseason-bridging" class="level3" data-number="4.6">
-<h3 data-number="4.6" class="anchored" data-anchor-id="cross-sport-and-offseason-bridging"><span class="header-section-number">4.6</span> 6. Cross-sport and offseason bridging</h3>
+<section id="cross-sport-and-offseason-bridging" class="level3">
+<h3 class="anchored" data-anchor-id="cross-sport-and-offseason-bridging">6. Cross-sport and offseason bridging</h3>
 </section>
-<section id="evaluation-plan" class="level3" data-number="4.7">
-<h3 data-number="4.7" class="anchored" data-anchor-id="evaluation-plan"><span class="header-section-number">4.7</span> Evaluation plan</h3>
+<section id="evaluation-plan" class="level3">
+<h3 class="anchored" data-anchor-id="evaluation-plan">Evaluation plan</h3>
 <hr>
 </section>
 </section>
-<section id="limitations" class="level2" data-number="5">
-<h2 data-number="5" class="anchored" data-anchor-id="limitations"><span class="header-section-number">5</span> Limitations</h2>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
 <hr>
 </section>
-<section id="conclusion" class="level2" data-number="6">
-<h2 data-number="6" class="anchored" data-anchor-id="conclusion"><span class="header-section-number">6</span> Conclusion</h2>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
 <hr>
 </section>
-<section id="references" class="level2" data-number="7">
-<h2 data-number="7" class="anchored" data-anchor-id="references"><span class="header-section-number">7</span> References</h2>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
-<ul>
-<li>Linden, G., Smith, B., &amp; York, J. (2003). <em>Amazon.com Recommendations: Item-to-Item Collaborative Filtering.</em> IEEE Internet Computing, 7(1), 76–80.</li>
-<li>Spangher, A. (2015). <em>Building the Next New York Times Recommendation Engine.</em> The New York Times Open Blog.</li>
-<li>Deloitte Digital. <em>The WNBA App changes the game for fans.</em> <a href="https://www.deloittedigital.com/us/en/work/wnba.html" class="uri">https://www.deloittedigital.com/us/en/work/wnba.html</a></li>
-<li>Sports Video Group (2026). <em>WNBA Launches Enhanced App With New WNBA ID Account System.</em> <a href="https://www.sportsvideo.org/2026/04/18/wnba-launches-enhanced-app-with-new-wnba-id-account-system/" class="uri">https://www.sportsvideo.org/2026/04/18/wnba-launches-enhanced-app-with-new-wnba-id-account-system/</a></li>
-<li>Roku (2026). <em>Women’s Sports Zone.</em> <a href="https://www.roku.com/blog/womens-sports-zone" class="uri">https://www.roku.com/blog/womens-sports-zone</a></li>
-<li>WNBA App, iOS. Accessed <!-- DATE -->.</li>
-</ul>
+<div id="ref-espn-viewership-2025" class="csl-entry" role="listitem">
+Barrett Media. 2025. <em><span>ESPN</span> Establishes New <span>WNBA</span> Viewership Records in 2025</em>. <a href="https://barrettmedia.com/2025/10/16/espn-establishes-new-wnba-viewership-records-in-2025/">https://barrettmedia.com/2025/10/16/espn-establishes-new-wnba-viewership-records-in-2025/</a>.
+</div>
 <div id="ref-deloitte-wnba" class="csl-entry" role="listitem">
 Deloitte Digital. 2026. <em>The <span>WNBA</span> App Changes the Game for Fans</em>. <a href="https://www.deloittedigital.com/us/en/work/wnba.html">https://www.deloittedigital.com/us/en/work/wnba.html</a>.
 </div>
@@ -500,11 +668,14 @@ Front Office Sports. 2025a. <em><span>WNBA</span> Hits <span>3M</span> Attendanc
 <div id="ref-fos-viewership-2025" class="csl-entry" role="listitem">
 Front Office Sports. 2025b. <em><span>WNBA</span> Ratings Rise 3% in 2025 Despite Clark’s Absence</em>. <a href="https://frontofficesports.com/article/wnba-ratings-rise-3-in-2025-despite-clarks-absence/">https://frontofficesports.com/article/wnba-ratings-rise-3-in-2025-despite-clarks-absence/</a>.
 </div>
-<div id="ref-espn-viewership-2025" class="csl-entry" role="listitem">
-Media, Barrett. 2025. <em><span>ESPN</span> Establishes New <span>WNBA</span> Viewership Records in 2025</em>. <a href="https://barrettmedia.com/2025/10/16/espn-establishes-new-wnba-viewership-records-in-2025/">https://barrettmedia.com/2025/10/16/espn-establishes-new-wnba-viewership-records-in-2025/</a>.
+<div id="ref-linden2003" class="csl-entry" role="listitem">
+Linden, Greg, Brent Smith, and Jeremy York. 2003. <span>“Amazon.com Recommendations: Item-to-Item Collaborative Filtering.”</span> <em>IEEE Internet Computing</em> 7 (1): 76–80. <a href="https://doi.org/10.1109/MIC.2003.1167344">https://doi.org/10.1109/MIC.2003.1167344</a>.
 </div>
 <div id="ref-spangher2015" class="csl-entry" role="listitem">
 Spangher, Alexander. 2015. <em>Building the Next New York Times Recommendation Engine</em>. The New York Times Open Blog. <a href="https://open.nytimes.com/building-the-next-new-york-times-recommendation-engine-c5e9d9ba2f6e">https://open.nytimes.com/building-the-next-new-york-times-recommendation-engine-c5e9d9ba2f6e</a>.
+</div>
+<div id="ref-svg-wnba-id" class="csl-entry" role="listitem">
+Sports Video Group. 2026. <em><span>WNBA</span> Launches Enhanced App with New <span>WNBA ID</span> Account System</em>. <a href="https://www.sportsvideo.org/2026/04/18/wnba-launches-enhanced-app-with-new-wnba-id-account-system/">https://www.sportsvideo.org/2026/04/18/wnba-launches-enhanced-app-with-new-wnba-id-account-system/</a>.
 </div>
 <div id="ref-wnba-app" class="csl-entry" role="listitem">
 Women’s National Basketball Association. 2026. <em><span>WNBA</span> App</em>. <a href="https://www.wnba.com/app">https://www.wnba.com/app</a>.
@@ -516,6 +687,19 @@ Women’s National Basketball Association. 2026. <em><span>WNBA</span> App</em>.
 <!-- /main column -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
