@@ -2,7 +2,7 @@
 title: "Analyzing a Commercial Recommender: The WNBA App"
 subtitle: "Discussion 11 — Scenario Design & Reverse Engineering"
 author: "Kailot C. Harris"
-date: today
+date: "2026/11/21"
 format:
   html:
     toc: true
@@ -176,13 +176,13 @@ League interests and fan interests collide: time-in-app, League Pass conversion,
 
 Direct inspection of the WNBA App (observed November 12, 2026) surfaces several structural facts about how personalization is implemented.
 
-Personalization is gated behind authentication. A WNBA ID sign-in wall precedes any preference capture, and the account is positioned as a cross-surface identity linking WNBA.com and the mobile app. Existing NBA Team Account or NBA ID credentials activate a WNBA ID directly, indicating that the app sits within shared identity infrastructure rather than maintaining a standalone user store. An unauthenticated user receives no personalization.
+Personalization is gated behind authentication (@fig-app-1). A WNBA ID sign-in wall precedes any preference capture, and the account is positioned as a cross-surface identity linking WNBA.com and the mobile app. Existing NBA Team Account or NBA ID credentials activate a WNBA ID directly, indicating that the app sits within shared identity infrastructure rather than maintaining a standalone user store. An unauthenticated user receives no personalization.
 
-Preference capture is explicit and declarative. The Account & Settings screen exposes two inputs: My Teams, which promises personalized content and recommendations and permits starring a single favorite team to pin its content to the top of the feed; and My Players, which permits following individual players, constrained to those on an active roster. The starring mechanic is the most revealing element here: it is a user-specified ranking weight rather than an inferred one.
+Preference capture is explicit and declarative. The Account & Settings screen (@fig-app-2) exposes two inputs: My Teams, which promises personalized content and recommendations and permits starring a single favorite team to pin its content to the top of the feed; and My Players, which permits following individual players, constrained to those on an active roster. The starring mechanic is the most revealing element here: it is a user-specified ranking weight rather than an inferred one.
 
 Spoiler suppression exists but is blunt. A Hide Scores toggle appears under Preferences as a global, manually operated binary. The capability is present; the inference is not.
 
-The default feed is editorial rather than personalized. The home screen presents a curated story rail, a promotional hero card for the Draft Lottery, and a Top Stories carousel with NEW badging, ordered by recency and editorial selection, rather than a user-specific signal. A League Pass banner occupies prominent placement in settings, suggesting monetization units are positioned by business rule rather than predicted user-intent.
+The default feed is editorial rather than personalized (@fig-app-3). The home screen presents a curated story rail, a promotional hero card for the Draft Lottery, and a Top Stories carousel with NEW badging, ordered by recency and editorial selection, rather than a user-specific signal. A League Pass banner occupies prominent placement in settings, suggesting monetization units are positioned by business rule rather than predicted user-intent.
 
 Offseason substitution is active. Outside the competitive regular season and playoffs, draft-cycle programming replaces game-centric modules, indicating that the system’s answer to an empty schedule is editorial.
 
@@ -230,9 +230,11 @@ knitr::include_graphics(c(
         1.  The catalog is small enough that precomputed similarity tables solve no tractability problem; the method was engineered for catalogs several orders of magnitude larger.
         2.  The restriction of follows to active-roster players indicates an item universe bound to a live roster database rather than to accumulated interaction history, which is the asset collaborative filtering requires.
         3.  The system asks users to state their preferences outright: collaborative filtering is an inference mechanism for preferences a user has not expressed, and where those preferences are captured declaratively, the inference is largely redundant.
-    2.  The reasonable synthesis is that the WNBA App is a rules-and-curation system with explicit preference filtering layered over it, rather than a learned recommender of the kind the assigned papers describe. This is less a deficiency than a reasonable response to the system’s constraints: with a small catalog, perishable items, and a user population dominated by newcomers, declarative preferences and editorial judgment are defensible substitutes for behavioral inference.
+    2.  The reasonable synthesis is that the WNBA App is a rules-and-curation system with explicit preference filtering layered over it, rather than a learned recommender of the kind the assigned papers describe. This is less a deficiency than a reasonable response to the system’s constraints: with a small catalog, perishable items, and a user population in which newcomers plausibly constitute a substantial share, declarative preferences and editorial judgment are defensible substitutes for behavioral inference.
 
 ### Comparison to the assigned papers
+
+The characteristics of each recommender system are summarized in @tbl-comparison below.
 
 ```{r}
 #| label: tbl-comparison
@@ -252,13 +254,13 @@ comparison <- data.frame(
              "Years",
              "None",
              "Single-item neighbors"),
-  nyt = c("~Hundreds/day",
+  nyt = c("Hundreds to low thousands of recent articles",
           "Freshness + editorial voice",
           "Read history, CF + topic model",
           "Days",
           "Central",
           "Topic priors"),
-  wnba = c("Hundreds",
+  wnba = c("~180 players; ~330 games per season",
            "Fragmentation + cold start",
            "Explicit follows",
            "Hours",
@@ -297,7 +299,7 @@ knitr::kable(comparison)
 
 ### 3. Time-aware ranking
 
-- News recommenders already contend with decay, but live sports compress the window to hours and add a rising phase before tipoff that article recommenders have no analog for.
+- Relevance rises toward tipoff before collapsing afterward; news recommenders contend with decay, but not with a rising phase on a horizon of hours.
 
 - Ranking should be an explicit function of game state:
 
@@ -339,8 +341,9 @@ This analysis is constrained in several respects, and its conclusions should be 
 2.  Personalization may be server-side and therefore invisible. Black-box inspection cannot distinguish between a system that does not use implicit behavioral signal and one that uses it without surfacing any explanation.
 3.  Observation was limited in scope and timing. Findings derive from a single user account over a short period, with no comparison across accounts and no visibility into A/B variants. 
 4.  Observation occurred outside the competitive season. Game-centric surfaces, including the Games and Watch tabs, could not be evaluated in their in-season state, so conclusions about broadcast ranking and game-state awareness rest on the offseason configuration of the app.
-5.  The primary organizational source is promotional. Deloitte’s case study is client-facing marketing material, and its reported engagement figures derive from league-internal research rather than independent measurement [@deloitte-wnba].
-6.  Catalog figures are season-specific. Team counts and roster sizes reflect the 2026 season and will change as the league continues to expand. The league has grown from twelve teams to fifteen in two seasons and has announced plans to reach eighteen.
+5.  The interface was observed in a signed-out state. The settings screen shown in @fig-app-2 displays the sign-in prompt rather than an active account, so the home feed described above reflects the unauthenticated experience.
+6.  The primary organizational source is promotional. Deloitte’s case study is client-facing marketing material, and its reported engagement figures derive from league-internal research rather than independent measurement [@deloitte-wnba].
+7.  Catalog figures are season-specific. Team counts and roster sizes reflect the 2026 season and will change as the league continues to expand. The league has grown from twelve teams to fifteen in two seasons and has announced plans to reach eighteen.
 
 ------------------------------------------------------------------------
 
@@ -350,7 +353,7 @@ The WNBA App inverts the problem that motivated the canonical recommender litera
 
 - An article is always readable and a product always purchasable, but a recommended game may be unwatchable depending on which carrier holds the rights and whether the user subscribes.
 
-- Relevance rises toward tipoff and collapses afterward, which neither a retail nor a news recommender contends with.
+- Relevance rises toward tipoff before collapsing afterward; news recommenders contend with decay, but not with a rising phase on a horizon of hours.
 
 - A single onboarding signal, expanded through franchise and schedule relationships, addresses cold start without behavioral data.
 

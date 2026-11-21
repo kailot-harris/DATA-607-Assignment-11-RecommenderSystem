@@ -459,10 +459,10 @@ div.csl-indent {
 <section id="observable-evidence-from-the-interface" class="level3">
 <h3 class="anchored" data-anchor-id="observable-evidence-from-the-interface">Observable evidence from the interface</h3>
 <p>Direct inspection of the WNBA App (observed November 12, 2026) surfaces several structural facts about how personalization is implemented.</p>
-<p>Personalization is gated behind authentication. A WNBA ID sign-in wall precedes any preference capture, and the account is positioned as a cross-surface identity linking WNBA.com and the mobile app. Existing NBA Team Account or NBA ID credentials activate a WNBA ID directly, indicating that the app sits within shared identity infrastructure rather than maintaining a standalone user store. An unauthenticated user receives no personalization.</p>
-<p>Preference capture is explicit and declarative. The Account &amp; Settings screen exposes two inputs: My Teams, which promises personalized content and recommendations and permits starring a single favorite team to pin its content to the top of the feed; and My Players, which permits following individual players, constrained to those on an active roster. The starring mechanic is the most revealing element here: it is a user-specified ranking weight rather than an inferred one.</p>
+<p>Personalization is gated behind authentication (<a href="#fig-app-1" class="quarto-xref">Figure&nbsp;1 (a)</a>). A WNBA ID sign-in wall precedes any preference capture, and the account is positioned as a cross-surface identity linking WNBA.com and the mobile app. Existing NBA Team Account or NBA ID credentials activate a WNBA ID directly, indicating that the app sits within shared identity infrastructure rather than maintaining a standalone user store. An unauthenticated user receives no personalization.</p>
+<p>Preference capture is explicit and declarative. The Account &amp; Settings screen (<a href="#fig-app-2" class="quarto-xref">Figure&nbsp;1 (b)</a>) exposes two inputs: My Teams, which promises personalized content and recommendations and permits starring a single favorite team to pin its content to the top of the feed; and My Players, which permits following individual players, constrained to those on an active roster. The starring mechanic is the most revealing element here: it is a user-specified ranking weight rather than an inferred one.</p>
 <p>Spoiler suppression exists but is blunt. A Hide Scores toggle appears under Preferences as a global, manually operated binary. The capability is present; the inference is not.</p>
-<p>The default feed is editorial rather than personalized. The home screen presents a curated story rail, a promotional hero card for the Draft Lottery, and a Top Stories carousel with NEW badging, ordered by recency and editorial selection, rather than a user-specific signal. A League Pass banner occupies prominent placement in settings, suggesting monetization units are positioned by business rule rather than predicted user-intent.</p>
+<p>The default feed is editorial rather than personalized (<a href="#fig-app-3" class="quarto-xref">Figure&nbsp;1 (c)</a>). The home screen presents a curated story rail, a promotional hero card for the Draft Lottery, and a Top Stories carousel with NEW badging, ordered by recency and editorial selection, rather than a user-specific signal. A League Pass banner occupies prominent placement in settings, suggesting monetization units are positioned by business rule rather than predicted user-intent.</p>
 <p>Offseason substitution is active. Outside the competitive regular season and playoffs, draft-cycle programming replaces game-centric modules, indicating that the system’s answer to an empty schedule is editorial.</p>
 <div id="fig-app" class="quarto-layout-panel">
 <figure class="quarto-float quarto-float-fig figure">
@@ -546,12 +546,13 @@ Figure&nbsp;1: WNBA App Interface, observed November 12, 2026
 <li>The restriction of follows to active-roster players indicates an item universe bound to a live roster database rather than to accumulated interaction history, which is the asset collaborative filtering requires.</li>
 <li>The system asks users to state their preferences outright: collaborative filtering is an inference mechanism for preferences a user has not expressed, and where those preferences are captured declaratively, the inference is largely redundant.</li>
 </ol></li>
-<li>The reasonable synthesis is that the WNBA App is a rules-and-curation system with explicit preference filtering layered over it, rather than a learned recommender of the kind the assigned papers describe. This is less a deficiency than a reasonable response to the system’s constraints: with a small catalog, perishable items, and a user population dominated by newcomers, declarative preferences and editorial judgment are defensible substitutes for behavioral inference.</li>
+<li>The reasonable synthesis is that the WNBA App is a rules-and-curation system with explicit preference filtering layered over it, rather than a learned recommender of the kind the assigned papers describe. This is less a deficiency than a reasonable response to the system’s constraints: with a small catalog, perishable items, and a user population in which newcomers plausibly constitute a substantial share, declarative preferences and editorial judgment are defensible substitutes for behavioral inference.</li>
 </ol></li>
 </ol>
 </section>
 <section id="comparison-to-the-assigned-papers" class="level3">
 <h3 class="anchored" data-anchor-id="comparison-to-the-assigned-papers">Comparison to the assigned papers</h3>
+<p>The characteristics of each recommender system are summarized in <a href="#tbl-comparison" class="quarto-xref">Table&nbsp;1</a> below.</p>
 <div class="cell">
 <div id="tbl-comparison" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
@@ -562,10 +563,10 @@ Table&nbsp;1: Comparison of recommender system characteristics across three doma
 <div class="cell-output-display">
 <table class="cell caption-top table table-sm table-striped small">
 <colgroup>
-<col style="width: 18%">
-<col style="width: 26%">
-<col style="width: 29%">
-<col style="width: 25%">
+<col style="width: 15%">
+<col style="width: 21%">
+<col style="width: 34%">
+<col style="width: 27%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -579,8 +580,8 @@ Table&nbsp;1: Comparison of recommender system characteristics across three doma
 <tr class="odd">
 <td style="text-align: left;">Catalog size</td>
 <td style="text-align: left;">Millions</td>
-<td style="text-align: left;">~Hundreds/day</td>
-<td style="text-align: left;">Hundreds</td>
+<td style="text-align: left;">Hundreds to low thousands of recent articles</td>
+<td style="text-align: left;">~180 players; ~330 games per season</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Core problem</td>
@@ -643,7 +644,7 @@ Table&nbsp;1: Comparison of recommender system characteristics across three doma
 <section id="time-aware-ranking" class="level3">
 <h3 class="anchored" data-anchor-id="time-aware-ranking">3. Time-aware ranking</h3>
 <ul>
-<li><p>News recommenders already contend with decay, but live sports compress the window to hours and add a rising phase before tipoff that article recommenders have no analog for.</p></li>
+<li><p>Relevance rises toward tipoff before collapsing afterward; news recommenders contend with decay, but not with a rising phase on a horizon of hours.</p></li>
 <li><p>Ranking should be an explicit function of game state:</p>
 <ul>
 <li><p>pre-game - surface the slate and carrier;</p></li>
@@ -689,6 +690,7 @@ Table&nbsp;1: Comparison of recommender system characteristics across three doma
 <li>Personalization may be server-side and therefore invisible. Black-box inspection cannot distinguish between a system that does not use implicit behavioral signal and one that uses it without surfacing any explanation.</li>
 <li>Observation was limited in scope and timing. Findings derive from a single user account over a short period, with no comparison across accounts and no visibility into A/B variants.</li>
 <li>Observation occurred outside the competitive season. Game-centric surfaces, including the Games and Watch tabs, could not be evaluated in their in-season state, so conclusions about broadcast ranking and game-state awareness rest on the offseason configuration of the app.</li>
+<li>The interface was observed in a signed-out state. The settings screen shown in <a href="#fig-app-2" class="quarto-xref">Figure&nbsp;1 (b)</a> displays the sign-in prompt rather than an active account, so the home feed described above reflects the unauthenticated experience.</li>
 <li>The primary organizational source is promotional. Deloitte’s case study is client-facing marketing material, and its reported engagement figures derive from league-internal research rather than independent measurement <span class="citation" data-cites="deloitte-wnba">(<a href="#ref-deloitte-wnba" role="doc-biblioref">Deloitte Digital 2026</a>)</span>.</li>
 <li>Catalog figures are season-specific. Team counts and roster sizes reflect the 2026 season and will change as the league continues to expand. The league has grown from twelve teams to fifteen in two seasons and has announced plans to reach eighteen.</li>
 </ol>
@@ -699,7 +701,7 @@ Table&nbsp;1: Comparison of recommender system characteristics across three doma
 <p>The WNBA App inverts the problem that motivated the canonical recommender literature. Amazon’s item-to-item collaborative filtering was engineered to make recommendation tractable across millions of persistent items for users with accumulated purchase histories <span class="citation" data-cites="linden2003">(<a href="#ref-linden2003" role="doc-biblioref">Linden et al. 2003</a>)</span>. The WNBA operates a catalog in the hundreds, composed substantially of events that are relevant for hours rather than years, and serves a user population in which newcomers plausibly constitute a substantial share. The method that solved Amazon’s problem addresses almost none of these conditions. What the observable system does, instead, is a defensible response to those constraints rather than a gap. The clearest opportunities lie where the WNBA’s conditions diverge most sharply from both assigned cases:</p>
 <ul>
 <li><p>An article is always readable and a product always purchasable, but a recommended game may be unwatchable depending on which carrier holds the rights and whether the user subscribes.</p></li>
-<li><p>Relevance rises toward tipoff and collapses afterward, which neither a retail nor a news recommender contends with.</p></li>
+<li><p>Relevance rises toward tipoff before collapsing afterward; news recommenders contend with decay, but not with a rising phase on a horizon of hours.</p></li>
 <li><p>A single onboarding signal, expanded through franchise and schedule relationships, addresses cold start without behavioral data.</p></li>
 <li><p>The league’s interest in time-in-app and subscription conversion does not map cleanly onto the fan’s interest in finding one game and leaving. Recognizing that divergence, rather than assuming alignment, is what distinguishes designing for users from designing for metrics.</p></li>
 </ul>
