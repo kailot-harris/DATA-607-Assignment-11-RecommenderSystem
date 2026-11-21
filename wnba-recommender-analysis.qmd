@@ -66,9 +66,7 @@ Scenario design asks three questions. Because the WNBA App serves both the leagu
 
 #### What are their key goals?
 
-According to the Deloitte case study [@deloitte-wnba], the goals were:
-
-- Direct fan relationships
+According to the Deloitte case study [@deloitte-wnba] , the goals were:
 
 - Strengthen fan relationships
 
@@ -83,6 +81,10 @@ According to the Deloitte case study [@deloitte-wnba], the goals were:
 - Create scalable sponsorship and monetization opportunities.
 
 #### How can you help them accomplish those goals?
+
+- Fan relationships
+
+  - Maintain a persistent, legible preference profile per fan and surface it back to them through explainable recommendations
 
 - Fan retention
 
@@ -206,9 +208,9 @@ knitr::include_graphics(c(
 
 ### What the public record tells us
 
-- Deloitte reports re-architecting the app ecosystem for scalability and building a modular, data-driven infrastructure to support advanced personalization, with a release cadence informed by analytics and social listening \[\@deloitte-wnba\] .
+- Deloitte reports re-architecting the app ecosystem for scalability and building a modular, data-driven infrastructure to support advanced personalization, with a release cadence informed by analytics and social listening [@deloitte-wnba] .
 
-- The league frames the WNBA ID as the means by which users select a favorite team, follow unlimited players, and receive personalized content and updates \[\@svg-wnba-id\] .
+- The league frames the WNBA ID as the means by which users select a favorite team, follow unlimited players, and receive personalized content and updates [@svg-wnba-id] .
 
 - Deloitte’s document is client-facing marketing material, and its engagement metrics derive from league-internal research rather than independent measurement.
 
@@ -219,10 +221,10 @@ knitr::include_graphics(c(
 ### My inferred architecture
 
 1.  Explicit preference filtering
-    1.  Followed teams and players operate as a filter over a content pool. The evidence is direct: the feature is described in copy as driving personalized content and recommendations [@svg-wnba-id], and the starred-team mechanic exposes the ranking weight to the user as a manual control.
+    1.  Followed teams and players operate as a filter over a content pool. The evidence is direct: the feature is described in copy as driving personalized content and recommendations [@svg-wnba-id] , and the starred-team mechanic exposes the ranking weight to the user as a manual control.
 2.  Editorial curation with recency decay
     1.  The story rail, Top Stories carousel, and NEW badging indicate human selection combined with time-based ordering. This is the main mechanism for any unauthenticated session and for any authenticated user who has not yet declared preferences. This is the system’s answer to cold starts.
-    2.  The approach parallels the hybrid editorial-algorithmic posture Spangher describes at the New York Times [@spangher2015], where editorial judgment retains weight that pure behavioral optimization would not assign it.
+    2.  The approach parallels the hybrid editorial-algorithmic posture Spangher describes at the New York Times [@spangher2015] , where editorial judgment retains weight that pure behavioral optimization would not assign it.
 3.  Implicit behavioral signal
     1.  No observable element confirms that consumption behavior feeds back into ranking. The interface presents no “because you watched” module, no “related to” rail, and no explanation referencing prior activity.
 4.  Collaborative filtering
@@ -252,7 +254,7 @@ comparison <- data.frame(
              "Years",
              "None",
              "Single-item neighbors"),
-  nyt = c("~Thousands/day",
+  nyt = c("~Hundreds/day",
           "Freshness + editorial voice",
           "Read history, CF + topic model",
           "Days",
